@@ -11,14 +11,88 @@ svg {
   overflow: hidden;
 }
 
-/* Скримеры. Кадр появляется после запуска соответствующей дорожки. */
+/* Первый кадр запускается автоматически, кнопкой или ссылкой внутри SVG.
+   Короткая анимация сохраняет состояние после окончания звука и потери фокуса. */
+body {
+  animation: start-intro 1ms step-end forwards paused;
+}
+
+body:has(.intro-audio:playing, #intro-sound :user-valid, .intro-trigger:focus:not(:active)) {
+  animation-play-state: running;
+}
+
+@keyframes start-intro {
+  from { --intro-scene: none; --intro-hit: block; }
+  to   { --intro-scene: block; --intro-hit: none; --touch-hit: block; }
+}
+
+body:has(#emotions-sound :user-valid) {
+  --emotions-scene: block;
+  --emotions-hit: none;
+}
+
+body:has(#signal-sound :user-valid) {
+  --signal-scene: block;
+  --signal-hit: none;
+  --tuning: tune-screen;
+}
+
+/* Кнопки лежат внутри секторов, поэтому не перекрывают наведение. */
+button[form="intro-sound"],
+.calibrate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button[form="intro-sound"],
+.intro-trigger {
+  display: var(--intro-hit, block);
+  cursor: default;
+}
+
+:is(.files, .alarm, .menu, footer) > button[form="intro-sound"],
+.ending button[form="intro-sound"] {
+  z-index: 2;
+}
+
+.ascii-zones span,
+.ending div {
+  position: relative;
+}
+
+.folders figure {
+  pointer-events: none;
+}
+
+.folder-trigger,
+.emotions-trigger {
+  pointer-events: auto;
+}
+
+.emotions-trigger {
+  display: var(--emotions-hit, block);
+}
+
+.intro {
+  display: var(--intro-scene, none);
+}
+
+/* Пока идёт сцена, она принимает клики на себя. */
 .scare {
   position: fixed;
   inset: 0;
   z-index: 10;
   isolation: isolate;
   overflow: hidden;
-  pointer-events: none;
   opacity: 0;
   background: #050505;
   animation: close-scare 1.34s ease-in-out forwards;
@@ -38,6 +112,7 @@ svg {
 
 /* В папке «эмоции» два крика начинаются на 0,14 и 1,50 с. */
 .emotions-scare {
+  display: var(--emotions-scene, none);
   background: #000;
   animation: emotions-fade 2.76s 140ms ease-in-out forwards;
 }
@@ -58,6 +133,7 @@ svg {
 
 /* Первые 240 мс калибровки видны только помехи. */
 .signal-scare {
+  display: var(--signal-scene, none);
   background: #0a0094;
   animation: signal-loss 2.95s 240ms ease-out forwards;
 }
@@ -91,10 +167,6 @@ svg {
 
   .signal-scare img {
     animation: signal-jump 400ms 240ms step-end forwards;
-  }
-
-  body:has(.signal-scare:not([hidden])) .menu::before {
-    animation: vhs-noise 600ms step-end infinite, tune-screen 240ms;
   }
 }
 
@@ -253,51 +325,71 @@ svg {
   pointer-events: none;
 }
 
-/* Первый кадр остаётся видимым в центре и на устройствах без курсора. */
+/* В центре глаз смотрит прямо. */
 .watching use:not(:first-child) {
   visibility: hidden;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .gaze-zones span {
-    position: absolute;
-    inset: 0;
-  }
+.gaze-zones span {
+  position: absolute;
+  inset: 0;
+}
 
-  /* Между секторами остаётся область прямого взгляда. */
-  .zone-up {
-    clip-path: polygon(0 0, 100% 0, 60% 42%, 40% 42%);
-  }
+/* Между секторами остаётся область прямого взгляда. */
+.zone-up {
+  clip-path: polygon(0 0, 100% 0, 60% 42%, 40% 42%);
+}
 
-  .zone-right {
-    clip-path: polygon(100% 0, 100% 100%, 60% 58%, 60% 42%);
-  }
+.zone-right {
+  clip-path: polygon(100% 0, 100% 100%, 60% 58%, 60% 42%);
+}
 
-  .zone-down {
-    clip-path: polygon(100% 100%, 0 100%, 40% 58%, 60% 58%);
-  }
+.zone-down {
+  clip-path: polygon(100% 100%, 0 100%, 40% 58%, 60% 58%);
+}
 
-  .zone-left {
-    clip-path: polygon(0 100%, 0 0, 40% 42%, 40% 58%);
-  }
+.zone-left {
+  clip-path: polygon(0 100%, 0 0, 40% 42%, 40% 58%);
+}
 
-  /* Продолжение левого сектора под обложкой, за папками и окном. */
-  .zone-lower-left {
-    position: absolute;
-    inset: 0 auto auto 0;
-    width: 845px;
-    height: 845px;
-    clip-path: polygon(0 0, 100% 0, 0 100%);
-  }
+.zone-far-left { display: none; }
 
-  /* Два кадра взгляда влево отличаются наклоном зрачков. */
+/* Продолжение левого сектора под обложкой, за папками и окном. */
+.zone-lower-left {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 845px;
+  height: 845px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+/* Над глазами в портретной версии находится красная обложка. */
+.cover:has(.zone-far-left:hover) .look-far-left,
+.cover:has(.zone-left:hover) .look-left,
+.cover:has(.zone-up:hover) .look-up,
+.cover:has(.zone-right:hover, .margin-right:hover) .look-right,
+.cover:has(.zone-down:hover) .look-down {
+  visibility: visible;
+}
+
+@media (width > 896px) {
   .cover:has(.margin-left:hover, .title:hover) .look-far-left,
-  .cover:has(.number:hover, .zone-left:hover) .look-left,
+  .cover:has(.number:hover) .look-left,
   .poster:has(.zone-lower-left:hover, .folders figure:hover) .look-left,
-  .cover:has(.zone-up:hover) .look-up,
-  .cover:has(.zone-right:hover, .margin-right:hover) .look-right,
-  .cover:has(.zone-down:hover) .look-down,
   .poster:hover:not(:has(.cover:hover, .zone-lower-left:hover, .folders figure:hover)) .look-down {
+    visibility: visible;
+  }
+}
+
+@media (width <= 896px) {
+  /* На узкой обложке крайний левый кадр доступен у кромки экрана. */
+  .zone-far-left {
+    display: block;
+    clip-path: polygon(0 0, 8% 8%, 8% 92%, 0 100%);
+  }
+
+  .cover:has(.cover-print:hover) .look-up,
+  .poster:hover:not(:has(.cover:hover)) .look-down {
     visibility: visible;
   }
 }
@@ -391,7 +483,7 @@ svg {
 .emotions-trigger { height: 190px; }
 
 .folder-trigger,
-.emotions-trigger:enabled {
+.emotions-trigger {
   cursor: pointer;
 }
 
@@ -508,7 +600,7 @@ svg {
 
 .warnings p:first-child { margin-left: -13px; }
 .warnings p:nth-child(2) { margin-left: -16px; }
-.warnings p:last-child { margin-left: -6px; }
+.warnings p:last-of-type { margin-left: -6px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .warnings p,
@@ -705,39 +797,45 @@ svg {
 .ascii-frames .ascii-down-left { padding-top: 201px; }
 .ascii-frames .ascii-down-right { padding-top: 249px; }
 
-@media (hover: hover) and (pointer: fine) {
-  .ascii-zones {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: var(--gaze-split) 1fr;
-  }
+.ascii-zones {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: var(--gaze-split) 1fr;
+}
 
-  /* Другие направления заменяют исходный взгляд вправо. */
-  .poster:has(.cover:hover, .desktop:hover, .denied:hover, .face:hover, .aim-up:hover) .ascii {
-    --rest: 0;
-    --up: 1;
-  }
+/* Другие направления заменяют исходный взгляд вправо. */
+.poster:has(.cover:hover, .desktop:hover, .denied:hover, .face:hover, .aim-up:hover) .ascii {
+  --rest: 0;
+  --up: 1;
+}
 
-  .terminal:has(.margin-left:hover, .aim-up-left:hover) .ascii {
-    --rest: 0;
-    --up-left: 1;
-  }
+.terminal:has(.margin-left:hover, .aim-up-left:hover) .ascii {
+  --rest: 0;
+  --up-left: 1;
+}
 
-  .terminal:has(.aim-down-left:hover) .ascii {
-    --rest: 0;
-    --down-left: 1;
-  }
+.terminal:has(.aim-down-left:hover) .ascii {
+  --rest: 0;
+  --down-left: 1;
+}
 
-  .poster:has(.aim-down:hover, .alarm:hover, .ending div:hover, footer:hover) .ascii {
+.poster:has(.aim-down:hover, .alarm:hover, .ending div:hover, footer:hover) .ascii {
+  --rest: 0;
+  --down: 1;
+}
+
+.poster:has(.aim-down-right:hover, .menu pre:hover, .ears:hover, .ending svg:hover, .eye-touch:hover) .ascii {
+  --rest: 0;
+  --down-right: 1;
+}
+
+@media (width <= 896px) {
+  .poster:has(.menu:hover, .ears:hover, .ending:hover) .ascii {
     --rest: 0;
+    --down-right: 0;
     --down: 1;
-  }
-
-  .poster:has(.aim-down-right:hover, .menu pre:hover, .ears:hover, .ending svg:hover) .ascii {
-    --rest: 0;
-    --down-right: 1;
   }
 }
 
@@ -757,7 +855,7 @@ svg {
 .menu::after {
   content: "";
   position: absolute;
-  z-index: 1;
+  z-index: 4;
   pointer-events: none;
   mix-blend-mode: overlay;
   opacity: 0.15;
@@ -791,7 +889,7 @@ svg {
 
 @media (prefers-reduced-motion: no-preference) {
   .menu::before {
-    animation: vhs-noise 600ms step-end infinite;
+    animation: vhs-noise 600ms step-end infinite, var(--tuning, none) 240ms;
   }
 
   .menu::after {
@@ -827,16 +925,22 @@ svg {
   padding-left: 177px;
 }
 
-.calibrate {
-  all: unset;
+.calibration-label,
+.menu pre {
   position: relative;
+  z-index: 3;
 }
 
-.calibrate:enabled {
+.calibration-label {
+  display: inline-block;
+}
+
+.calibrate {
+  display: var(--signal-hit, block);
   cursor: pointer;
 }
 
-.calibrate:enabled:is(:hover, :focus-visible)::before {
+.calibrate:is(:hover, :focus-visible)::before {
   content: "►";
   position: absolute;
   right: 100%;
@@ -898,8 +1002,14 @@ svg {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .ears use:hover + .ear {
+  .ears g:has(use[href="#ear-area"]:hover) .ear {
     animation: ear-shake 320ms step-end infinite;
+  }
+}
+
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .ears g:has(use[href="#ear-area"]:is(:hover, :active)) .ear {
+    animation: ear-shake 320ms step-end 2;
   }
 }
 
@@ -1038,38 +1148,45 @@ svg {
 .eye-right    { opacity: var(--right, 0); }
 .eye-down     { opacity: var(--down, 0); }
 
-@media (hover: hover) and (pointer: fine) {
-  .poster:has(.ascii:hover, .alarm:hover, .terminal .margin-left:hover,
-              .ears g:first-child:hover, .target-up-left:hover) .final-eye {
-    --center: 0;
-    --up-left: 1;
-  }
+.poster:has(.ascii:hover, .alarm:hover, .terminal .margin-left:hover,
+            .ears g:first-child:hover, .target-up-left:hover, .tap-up-left:hover) .final-eye {
+  --center: 0;
+  --up-left: 1;
+}
 
-  .poster:has(.cover:hover, .desktop:hover, .files:hover, .menu:hover,
-              .ears g:nth-child(2):hover, .target-up:hover) .final-eye {
+.poster:has(.cover:hover, .desktop:hover, .files:hover, .menu:hover,
+            .ears g:nth-child(2):hover, .target-up:hover, .tap-up:hover) .final-eye {
+  --center: 0;
+  --up: 1;
+}
+
+.poster:has(.terminal .margin-right:hover, .ears g:last-child:hover,
+            .target-up-right:hover, .tap-up-right:hover) .final-eye {
+  --center: 0;
+  --up-right: 1;
+}
+
+.ending:has(div:hover, .target-left:hover, .tap-left:hover) .final-eye {
+  --center: 0;
+  --left: 1;
+}
+
+.ending:has(.target-right:hover, .tap-right:hover) .final-eye {
+  --center: 0;
+  --right: 1;
+}
+
+.poster:has(footer:hover, .target-down:hover, .tap-down:hover) .final-eye {
+  --center: 0;
+  --down: 1;
+}
+
+@media (width <= 896px) {
+  .poster:has(.ascii:hover, .alarm:hover, .ending div:hover) .final-eye {
     --center: 0;
+    --left: 0;
+    --up-left: 0;
     --up: 1;
-  }
-
-  .poster:has(.terminal .margin-right:hover, .ears g:last-child:hover,
-              .target-up-right:hover) .final-eye {
-    --center: 0;
-    --up-right: 1;
-  }
-
-  .ending:has(div:hover, .target-left:hover) .final-eye {
-    --center: 0;
-    --left: 1;
-  }
-
-  .final-eye:has(.target-right:hover) {
-    --center: 0;
-    --right: 1;
-  }
-
-  .poster:has(footer:hover, .target-down:hover) .final-eye {
-    --center: 0;
-    --down: 1;
   }
 }
 
@@ -1083,8 +1200,8 @@ svg {
   font: 24px/30px "VPCH2", monospace;
 }
 
-/* Общая сетка трёх макетов ноутбуков. Базовые размеры — 1440 × 900. */
-@media (1024px < width < 1680px) {
+/* Общие стили для экранов меньше 1680 px. Базовый макет — 1440 × 900. */
+@media (width < 1680px) {
   .poster {
     --layout-width: 1440px;
     --panel: 900px;
@@ -1442,31 +1559,292 @@ svg {
   .codes p:nth-child(n + 8) { display: flex; }
 }
 
-/* Размеры секции с черепом на планшетах и телефонах. */
+/* Планшет, альбомная ориентация — 1024 × 768.
+   На всех трёх небольших макетах папки стоят в один ряд. */
 @media (width <= 1024px) {
-  .files {
-    --unit: calc(var(--layout-width) / 1024);
-    --denied-height: calc(84 * var(--unit));
-    --panel: calc(768 * var(--unit));
+  .poster {
+    --layout-width: 1024px;
+    --panel: 768px;
+    --print-width: 578px;
+    --folder-width: 222px;
+    --folder-inset: 44px;
+    --folder-top: 118px;
+    --strip-height: 90px;
+    --ticker-height: 132px;
+    --ticker-font: 26px;
+    --denied-height: 84px;
+    --screen-height: 444px;
+    --alarm-height: 220px;
+    --ear-height: 310px;
+    --ending-height: 490px;
+    --footer-height: 36px;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
   }
+
+  .binary { font-size: 117px; }
+  .title { padding: 45.61px 0 0 20.7px; font-size: 126.258px; }
+  .number { top: 312.36px; padding-left: 22.25px; font-size: 525.978px; }
+  .gaze { overflow: hidden; }
+
+  .prints svg:first-child { left: -16px; top: 250px; width: 298px; }
+  .prints svg:nth-child(2) { left: 378.5px; top: 428px; width: 267px; }
+  .prints svg:last-child { right: 13px; top: 53.5px; width: 281px; }
+
+  .folders { font-size: 29px; }
+  .folders figure { left: var(--folder-inset); top: var(--folder-top); }
+  .folders .corrupted { left: calc(50% - var(--folder-width) / 2); }
+  .folders .emotions { left: auto; right: var(--folder-inset); top: var(--folder-top); }
+  .folders figcaption { top: 64%; }
+
+  .popup-stack { left: 50%; translate: -50% 0; top: 270px; width: 553px; }
+  .popup-top-left     { left: -30%; top: -12%; }
+  .popup-bottom-left  { left: -25%; top: 9%; }
+  .popup-top-right    { left: 23%;  top: -14%; }
+  .popup-bottom-right { left: 32%;  top: 10%; }
+
+  .terminal {
+    --gaze-split: 276.69px;
+    --menu-left: 41px;
+    --menu-top: 86.59px;
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: var(--screen-height) var(--alarm-height) var(--ear-height);
+  }
+
+  .terminal > .margin-left,
+  .terminal > .margin-right { display: none; }
+
+  .poster:has(.files:hover) .ascii { --rest: 0; --up: 1; }
+  .ascii { font-size: 20.464px; }
+  .menu { font-size: 30.175px; }
+  .menu h2 { padding-top: 12.66px; }
+  .alarm, .ears { grid-column: 1 / -1; }
+  .alarm { font-size: 29px; }
+  .alarm p:nth-child(n) { line-height: calc(var(--alarm-height) / 6); }
+
+  .ending { grid-template-columns: 666px 358px; }
+  .ending h2 { top: 66.64px; left: 30px; font-size: 77px; }
+  .command { top: 361.62px; left: 30px; font-size: 26px; }
+  .poster footer { height: var(--footer-height); line-height: var(--footer-height); font-size: 21px; }
 }
 
+@media (896px < width <= 1024px) {
+  .ears .ear { transform-origin: 135px 152px; scale: 0.92; }
+  .ears g:first-child { translate: -50px 0; }
+  .ears g:last-child { translate: 50px 0; }
+}
+
+/* Планшет, портретная ориентация — 768 × 1024.
+   Обложка, терминал и финал переходят в одну колонку. */
 @media (width <= 896px) {
-  .files {
-    --unit: calc(var(--layout-width) / 768);
-    --denied-height: calc(57 * var(--unit));
-    --face-height: calc(780 * var(--unit));
-    --panel: calc(1237 * var(--unit));
-    grid-template-columns: 100%;
-    grid-template-rows: var(--denied-height) var(--face-height) minmax(0, 1fr);
+  .poster {
+    --layout-width: 768px;
+    --panel: 1237px;
+    --print-height: 894px;
+    --eyes-height: 476px;
+    --folder-width: 283px;
+    --folder-inset: -4.5px;
+    --folder-top: 108.6px;
+    --strip-height: 100px;
+    --ticker-height: 169px;
+    --denied-height: 57px;
+    --face-height: 780px;
+    --screen-height: 439px;
+    --menu-height: 595px;
+    --alarm-height: 300px;
+    --ear-height: 300px;
+    --ending-height: 600px;
+    --eye-height: 489px;
+    --footer-height: 41px;
   }
+
+  .cover,
+  .files,
+  .terminal,
+  .ending {
+    height: auto;
+    grid-template-columns: 100%;
+  }
+
+  .cover { grid-template-rows: var(--print-height) var(--eyes-height); }
+  .cover > .margin-left, .cover > .margin-right { display: none; }
+  .binary { left: -18px; top: -15px; font-size: 123px; }
+  .title { padding: 26px 0 0 37.09px; font-size: 163.308px; }
+  .number { top: 337.74px; padding-left: 38.92px; font-size: 680.219px; }
+  .watching { width: 95.15%; left: 2.425%; }
+
+  .desktop { height: 919px; }
+  .prints svg:first-child { left: -46.5px; top: 252px; width: 327px; }
+  .prints svg:nth-child(2) { left: 276.5px; top: 512.67px; width: 335px; }
+  .prints svg:last-child { right: -35.5px; top: 47px; width: 287px; }
+  .folders { font-size: 34px; }
+  .folders figcaption { top: 65.5%; }
+  .popup-stack { top: 304.65px; width: 686.3px; }
+  .popup-top-left     { left: -17%; top: -10%; }
+  .popup-bottom-left  { left: -14%; top: 8%; }
+  .popup-top-right    { left: 13%;  top: -12%; }
+  .popup-bottom-right { left: 18%;  top: 7%; }
+
+  .files { grid-template-rows: var(--denied-height) var(--face-height) var(--code-height, 400px); }
+
+  .terminal {
+    --gaze-split: 368.19px;
+    --menu-top: 122.49px;
+    --menu-left: 106.12px;
+    grid-template-rows: var(--screen-height) var(--menu-height) var(--alarm-height) var(--ear-height);
+  }
+
+  .ascii { font-size: 27.529px; }
+  .ascii-zones { grid-template-rows: 1fr 1fr; }
+  .menu { font-size: 39px; }
+  .menu h2 { padding-top: 26.94px; }
+  .alarm { font-size: 32px; }
+
+  .ending { grid-template-rows: var(--ending-height) var(--eye-height); }
+  .ending h2 { left: 40px; top: 84px; font-size: 89.775px; }
+  .command { left: 40px; top: 444px; font-size: 29.05px; }
+  .poster footer { font-size: 24px; }
 }
 
+/* Телефон — 375 × 812 */
 @media (width <= 571px) {
-  .files {
-    --unit: calc(var(--layout-width) / 375);
-    --denied-height: calc(28 * var(--unit));
-    --face-height: calc(410 * var(--unit));
-    --panel: calc(728 * var(--unit));
+  .poster {
+    --layout-width: 375px;
+    --print-height: 402px;
+    --eyes-height: 268px;
+    --folder-width: 155px;
+    --folder-inset: -19.5px;
+    --folder-top: 83px;
+    --strip-height: 70px;
+    --ticker-height: 95px;
+    --ticker-font: 15px;
+    --denied-height: 28px;
+    --face-height: 410px;
+    --code-height: 290px;
+    --screen-height: 299px;
+    --menu-height: 282px;
+    --alarm-height: 320px;
+    --ear-height: 160px;
+    --ending-height: 400px;
+    --eye-height: 443px;
+    --footer-height: 40px;
   }
+
+  .binary { font-size: 60px; }
+  .title { padding: 17.14px 0 0 38.47px; font-size: 70.157px; }
+  .number { top: 157.05px; padding-left: 39.25px; font-size: 292.22px; }
+
+  .desktop { height: 693px; }
+  .prints svg:first-child { left: -34.5px; top: 202.8px; width: 205px; }
+  .prints svg:nth-child(2) { left: 115px; top: 422px; width: 200px; }
+  .prints svg:last-child { right: -31px; top: 84px; width: 166px; }
+  .folders { font-size: 22px; }
+  .folders figcaption { top: 63.2%; }
+  .popup-stack { top: 250.35px; width: 409.2px; }
+  .popup-top-left     { left: -10%; top: -20%; }
+  .popup-bottom-left  { left: -8%;  top: 29%; }
+  .popup-top-right    { left: 8%;   top: -13%; }
+  .popup-bottom-right { left: 10%;  top: 20%; }
+
+  .terminal {
+    --gaze-split: 175.07px;
+    --menu-top: 56.63px;
+    --menu-left: 53.55px;
+  }
+
+  .ascii { font-size: 14.861px; }
+  .menu { font-size: 18.8px; }
+  .menu h2 { padding-top: 10.57px; }
+  .calibrate::after { content: ""; position: absolute; inset: -5px; }
+  .alarm { font-size: 25px; }
+
+  .ending h2 { top: 50px; left: 37.5px; font-size: 39.375px; }
+  .command { top: 275px; left: 37.5px; font-size: 13.02px; }
+  .poster footer { padding-inline: 10px; font-size: 17px; }
+}
+
+/* На сенсорном экране переключатели активируются после первого скримера.
+   У них общая группа, поэтому сохраняется только последнее касание. */
+input[name="gaze-point"],
+.eye-touch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .poster {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .gaze, .ascii-zones, .eye-touch, .ears, .final-eye {
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+
+  input[name="gaze-point"] {
+    display: var(--touch-hit, none);
+    appearance: none;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .gaze-zones input,
+  .ascii-zones input {
+    position: absolute;
+    inset: 0;
+  }
+
+  .eye-touch {
+    grid-area: 1 / 2;
+    position: relative;
+    z-index: 1;
+    display: var(--touch-hit, none);
+  }
+
+  .ending .final-eye { grid-area: 1 / 2; }
+
+  .eye-touch input {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Центральная область остаётся под шестью секторами. */
+  .tap-center { z-index: -1; }
+  .tap-up-left { clip-path: polygon(0 0, 27% 0, 44% 42%, 42% 46%, 0 30%); }
+  .tap-up { clip-path: polygon(27% 0, 73% 0, 56% 42%, 44% 42%); }
+  .tap-up-right { clip-path: polygon(73% 0, 100% 0, 100% 30%, 58% 46%, 56% 42%); }
+  .tap-left { clip-path: polygon(0 30%, 42% 46%, 42% 56%, 0 100%); }
+  .tap-right { clip-path: polygon(100% 30%, 58% 46%, 58% 56%, 100% 100%); }
+  .tap-down { clip-path: polygon(0 100%, 42% 56%, 58% 56%, 100% 100%); }
+
+  /* При прокрутке браузер может сбросить :hover. Кадр берём из :checked. */
+  .poster:not(:hover):has(.zone-far-left :checked) .look-far-left,
+  .poster:not(:hover):has(.zone-up :checked) .look-up,
+  .poster:not(:hover):has(.zone-right :checked) .look-right,
+  .poster:not(:hover):has(.zone-down :checked) .look-down,
+  .poster:not(:hover):has(.zone-left :checked) .look-left {
+    visibility: visible;
+  }
+
+  .poster:not(:hover) .ascii:has(.aim-up-left :checked) { --rest: 0; --up-left: 1; }
+  .poster:not(:hover) .ascii:has(.aim-up :checked) { --rest: 0; --up: 1; }
+  .poster:not(:hover) .ascii:has(.aim-down-left :checked) { --rest: 0; --down-left: 1; }
+  .poster:not(:hover) .ascii:has(.aim-down :checked) { --rest: 0; --down: 1; }
+  .poster:not(:hover) .ascii:has(.aim-down-right :checked) { --rest: 0; --down-right: 1; }
+
+  .poster:not(:hover) .ending:has(.tap-up-left:checked) .final-eye { --center: 0; --up-left: 1; }
+  .poster:not(:hover) .ending:has(.tap-up:checked) .final-eye { --center: 0; --up: 1; }
+  .poster:not(:hover) .ending:has(.tap-up-right:checked) .final-eye { --center: 0; --up-right: 1; }
+  .poster:not(:hover) .ending:has(.tap-left:checked) .final-eye { --center: 0; --left: 1; }
+  .poster:not(:hover) .ending:has(.tap-right:checked) .final-eye { --center: 0; --right: 1; }
+  .poster:not(:hover) .ending:has(.tap-down:checked) .final-eye { --center: 0; --down: 1; }
+}
+
+@media (hover: none) and (pointer: coarse) and (width <= 896px) {
+  .ending .final-eye, .eye-touch { grid-area: 2 / 1; }
 }

@@ -10,22 +10,36 @@
     <link rel="stylesheet" href="styles/style.css" />
   </head>
   <body>
+    <!-- Автозапуск зависит от настроек браузера. По клику звук открывается
+         в именованном фрейме, поэтому плакат остаётся на месте. -->
+    <audio class="intro-audio" autoplay preload="auto" src="assets/intro-scream.wav"></audio>
+    <iframe name="sound" title="Звуки плаката" allow="autoplay" hidden></iframe>
+
+    <!-- У каждого звука своя форма. После отправки поле получает :user-valid.
+         Поля без имени не передают данные, а адрес остаётся локальным. -->
+    <form id="intro-sound" action="assets/intro-scream.wav" target="sound" autocomplete="off" hidden>
+      <input type="checkbox" checked required />
+    </form>
+    <form id="emotions-sound" action="assets/emotions-quiet.wav" target="sound" autocomplete="off" hidden>
+      <input type="checkbox" checked required />
+    </form>
+    <form id="signal-sound" action="assets/calibration.mp3" target="sound" autocomplete="off" hidden>
+      <input type="checkbox" checked required />
+    </form>
+
     <!-- Фото Rob Griffin: https://unsplash.com/photos/ZexcgDDWGl4
          Звук Breviceps, CC0: https://freesound.org/s/587354/ -->
-    <div class="scare intro" aria-hidden="true" hidden>
+    <div class="scare intro" aria-hidden="true">
       <img class="intro-mask" src="assets/intro-mask.jpg" alt="" fetchpriority="high" />
-      <audio preload="auto" src="assets/intro-scream.wav"></audio>
     </div>
 
-    <div class="scare emotions-scare" aria-hidden="true" hidden>
+    <div class="scare emotions-scare" aria-hidden="true">
       <img src="assets/emotions-mask.png" alt="" />
-      <audio preload="auto" src="assets/emotions.mp3"></audio>
     </div>
 
     <!-- Фото Rob Griffin: https://unsplash.com/photos/7ZhPBOczLnI -->
-    <div class="scare signal-scare" aria-hidden="true" hidden>
+    <div class="scare signal-scare" aria-hidden="true">
       <img src="assets/signal-mask.jpg" alt="" />
-      <audio preload="auto" src="assets/calibration.mp3"></audio>
     </div>
 
     <main class="poster">
@@ -47,18 +61,37 @@
             <span data-bits="101100101010"></span>
           </div>
           <h1 aria-label="Протокол 73">
-            <span class="title">ПРОТО<br />КОЛ</span>
-            <span class="number">73</span>
+            <span class="title">ПРОТО<br />КОЛ<button form="intro-sound" aria-label="Запустить вступление"></button></span>
+            <span class="number">73<button form="intro-sound" tabindex="-1" aria-hidden="true"></button></span>
           </h1>
         </div>
         <div class="gaze">
+          <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
+          <!-- После вступления переключатели запоминают точку касания без скриптов. -->
           <div class="gaze-zones" aria-hidden="true">
-            <span class="zone-up"></span>
-            <span class="zone-right"></span>
-            <span class="zone-down"></span>
-            <span class="zone-left"></span>
+            <input type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+            <span class="zone-up">
+              <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
+              <input type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+            </span>
+            <span class="zone-right">
+              <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
+              <input type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+            </span>
+            <span class="zone-down">
+              <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
+              <input type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+            </span>
+            <span class="zone-left">
+              <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
+              <input type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+            </span>
+            <span class="zone-far-left">
+              <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
+              <input type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+            </span>
           </div>
-          <svg class="watching" viewBox="0 0 770 900" role="img" aria-label="Глаза следят за курсором">
+          <svg class="watching" viewBox="0 0 770 900" role="img" aria-label="Глаза следят за курсором или касанием">
             <use href="#eyes" x="-51" y="-335" />
             <use class="look-up" href="#eyes-up" />
             <use class="look-right" href="#eyes-right" />
@@ -81,7 +114,8 @@
           <use href="#deleted" x="570.64" />
           <use href="#deleted" x="1174.64" y="-4" />
         </svg>
-        <span class="zone-lower-left" aria-hidden="true"></span>
+        <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
+        <span class="zone-lower-left" aria-hidden="true"><button form="intro-sound" tabindex="-1" aria-hidden="true"></button></span>
         <div class="folders">
           <figure class="system">
             <svg class="folder-icon" viewBox="0 0 325.987 301.839" aria-hidden="true"><use href="#folder" /></svg>
@@ -100,7 +134,7 @@
             <svg class="folder-icon" viewBox="0 0 325.987 301.839" aria-hidden="true"><use href="#folder" /></svg>
           </figure>
           <figure class="emotions">
-            <button type="button" class="emotions-trigger" aria-label="Открыть папку «эмоции»"></button>
+            <button class="emotions-trigger" form="emotions-sound" aria-label="Открыть папку «эмоции»"></button>
             <svg class="folder-icon" viewBox="0 0 325.987 301.839" aria-hidden="true"><use href="#folder" /></svg>
             <figcaption>эмоции</figcaption>
           </figure>
@@ -116,10 +150,12 @@
           <p data-phrase="ОН СЛЕДИТ"></p>
           <p data-phrase="ОН УПРАВЛЯЕТ"></p>
           <p data-phrase="ОН ВЕЗДЕ"></p>
+          <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
         </div>
       </section>
 
       <section class="files" aria-label="Системные файлы">
+        <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
         <svg class="denied" viewBox="0 0 1680 125" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Доступ запрещён">
           <use href="#denied" x="-42.41" />
           <use href="#denied" x="573.59" />
@@ -212,14 +248,33 @@
         <span class="margin-right" aria-hidden="true">
           <span class="aim-down-right"></span>
         </span>
-        <div class="ascii" role="img" aria-label="Глаз из символов следит за курсором">
+        <div class="ascii" role="img" aria-label="Глаз из символов следит за курсором или касанием">
+          <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
           <div class="ascii-zones" aria-hidden="true">
-            <span class="aim-up-left"></span>
-            <span class="aim-up"></span>
-            <span class="aim-right"></span>
-            <span class="aim-down-left"></span>
-            <span class="aim-down"></span>
-            <span class="aim-down-right"></span>
+            <span class="aim-up-left">
+              <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
+              <input type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+            </span>
+            <span class="aim-up">
+              <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
+              <input type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+            </span>
+            <span class="aim-right">
+              <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
+              <input type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+            </span>
+            <span class="aim-down-left">
+              <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
+              <input type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+            </span>
+            <span class="aim-down">
+              <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
+              <input type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+            </span>
+            <span class="aim-down-right">
+              <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
+              <input type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+            </span>
           </div>
           <div class="ascii-frames" aria-hidden="true">
             <pre class="ascii-up-left">              :==**#===..
@@ -293,16 +348,19 @@
           </div>
         </div>
         <div class="menu">
+          <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
           <h2>----------ПРОКОТОЛ_73----------</h2>
           <ul>
             <li>ВОЙТИ</li>
             <li>ЗАГРУЗИТЬ</li>
-            <li><button class="calibrate" type="button">ПРОВЕСТИ КАЛЛИБРОВКУ</button></li>
+            <li>
+              <span class="calibration-label">ПРОВЕСТИ КАЛЛИБРОВКУ<button class="calibrate" form="signal-sound" aria-label="Провести калибровку"></button></span>
+            </li>
             <li>УДАЛИТЬ</li>
           </ul>
           <pre>ВЫБОР         : <span class="arrows">▲ ▼</span>
 ПОДТВЕРЖДЕНИЕ : <span class="enter">►</span>
-НАЗАД         : ESC</pre>
+НАЗАД         : ESC<button form="intro-sound" tabindex="-1" aria-hidden="true"></button></pre>
         </div>
         <div class="alarm" aria-hidden="true">
           <p data-phrase="ИИ ЗЛО"></p>
@@ -311,21 +369,34 @@
           <p data-phrase="ВЫКЛЮЧИ ЕГО"></p>
           <p data-phrase="ИИ ЗЛО"></p>
           <p data-phrase="ВЫКЛЮЧИ ЕГО"></p>
+          <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
         </div>
         <svg class="ears" viewBox="0 0 840 305" role="img" aria-label="Три пиксельных уха">
           <g>
             <rect y="-70" width="310" height="445" fill="transparent" />
             <use href="#ear-area" />
+            <a class="intro-trigger" href="assets/intro-scream.wav#play" target="sound" tabindex="-1" aria-hidden="true">
+              <rect y="-70" width="310" height="445" fill="transparent" />
+              <use href="#ear-area" />
+            </a>
             <use class="ear" href="#ear" />
           </g>
           <g transform="translate(285 0)">
             <rect x="25" y="-70" width="290" height="445" fill="transparent" />
             <use href="#ear-area" />
+            <a class="intro-trigger" href="assets/intro-scream.wav#play" target="sound" tabindex="-1" aria-hidden="true">
+              <rect x="25" y="-70" width="290" height="445" fill="transparent" />
+              <use href="#ear-area" />
+            </a>
             <use class="ear" href="#ear" />
           </g>
           <g transform="translate(570 0)">
             <rect x="30" y="-70" width="240" height="445" fill="transparent" />
             <use href="#ear-area" />
+            <a class="intro-trigger" href="assets/intro-scream.wav#play" target="sound" tabindex="-1" aria-hidden="true">
+              <rect x="30" y="-70" width="240" height="445" fill="transparent" />
+              <use href="#ear-area" />
+            </a>
             <use class="ear" href="#ear" />
           </g>
         </svg>
@@ -339,8 +410,9 @@
             <span class="command-line" aria-hidden="true"><span>r</span><span>o</span><span>o</span><span>t</span><span>@</span><span>p</span><span>r</span><span>o</span><span>t</span><span>o</span><span>c</span><span>o</span><span>l</span><span>7</span><span>3</span><span>:</span><span>~</span><span>$</span><span> </span><span>A</span><span>C</span><span>C</span><span>E</span><span>S</span><span>S</span><span> </span><span>D</span><span>E</span><span>N</span><span>I</span><span>E</span><span>D</span></span>
             <span class="command-line" aria-hidden="true"><span>[</span><span> </span><span>0</span><span>x</span><span>0</span><span>0</span><span>7</span><span>3</span><span> </span><span>]</span><span> </span><span>Y</span><span>O</span><span>U</span><span> </span><span>A</span><span>R</span><span>E</span><span> </span><span>N</span><span>O</span><span> </span><span>L</span><span>O</span><span>N</span><span>G</span><span>E</span><span>R</span><span> </span><span>T</span><span>H</span><span>E</span><span> </span><span>A</span><span>D</span><span>M</span><span>I</span><span>N</span><span>I</span><span>S</span><span>T</span><span>R</span><span>A</span><span>T</span><span>O</span><span>R</span></span>
           </p>
+          <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
         </div>
-        <svg class="final-eye" viewBox="0 0 580 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Глаз следит за курсором">
+        <svg class="final-eye" viewBox="0 0 580 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Глаз следит за курсором или касанием">
           <g class="eye-frames">
             <use class="eye-center" href="#eye" y="-65" />
             <g transform="translate(49 61) scale(0.8)">
@@ -354,17 +426,36 @@
           </g>
           <!-- В центре между секторами глаз смотрит прямо. -->
           <g fill="transparent">
-            <path class="target-up-left" d="M0 0 H50 L269 268 L257 285 L0 187 Z" />
-            <path class="target-up" d="M50 0 H340 L327 268 H269 Z" />
-            <path class="target-up-right" d="M340 0 H580 V187 L339 285 L327 268 Z" />
-            <path class="target-left" d="M0 187 L257 285 V338 L0 620 Z" />
-            <path class="target-right" d="M580 187 L339 285 V338 L580 620 Z" />
-            <path class="target-down" d="M0 620 L257 338 H339 L580 620 Z" />
+            <path id="target-up-left" class="target-up-left" d="M0 0 H50 L269 268 L257 285 L0 187 Z" />
+            <path id="target-up" class="target-up" d="M50 0 H340 L327 268 H269 Z" />
+            <path id="target-up-right" class="target-up-right" d="M340 0 H580 V187 L339 285 L327 268 Z" />
+            <path id="target-left" class="target-left" d="M0 187 L257 285 V338 L0 620 Z" />
+            <path id="target-right" class="target-right" d="M580 187 L339 285 V338 L580 620 Z" />
+            <path id="target-down" class="target-down" d="M0 620 L257 338 H339 L580 620 Z" />
+            <a class="intro-trigger" href="assets/intro-scream.wav#play" target="sound" tabindex="-1" aria-hidden="true">
+              <rect width="580" height="620" />
+              <use class="target-up-left" href="#target-up-left" />
+              <use class="target-up" href="#target-up" />
+              <use class="target-up-right" href="#target-up-right" />
+              <use class="target-left" href="#target-left" />
+              <use class="target-right" href="#target-right" />
+              <use class="target-down" href="#target-down" />
+            </a>
           </g>
         </svg>
+        <span class="eye-touch" aria-hidden="true">
+          <input class="tap-up-left" type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+          <input class="tap-up" type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+          <input class="tap-up-right" type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+          <input class="tap-left" type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+          <input class="tap-center" type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+          <input class="tap-right" type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+          <input class="tap-down" type="radio" name="gaze-point" autocomplete="off" tabindex="-1" />
+        </span>
       </section>
 
       <footer>
+        <button form="intro-sound" tabindex="-1" aria-hidden="true"></button>
         <span>Петровский Анатолий</span>
         <span>БРИЦП 261</span>
       </footer>
@@ -407,59 +498,5 @@
         <image id="leave" width="169" height="280" href="assets/leave.svg" />
       </defs>
     </svg>
-
-    <script>
-      const poster = document.querySelector(".poster");
-      const intro = document.querySelector(".intro");
-      const emotions = document.querySelector(".emotions-scare");
-      const signal = document.querySelector(".signal-scare");
-      let activeScare = null;
-
-      // Два крика в записи для папки громче остальных дорожек.
-      emotions.querySelector("audio").volume = 0.07;
-
-      function playIntroOnClick(event) {
-        // Клики по папкам, калибровке и во время другого скримера пропускаем.
-        if (activeScare || event.target.closest(".folder-trigger, .emotions-trigger, .calibrate")) return;
-
-        poster.removeEventListener("click", playIntroOnClick);
-        playScare(intro);
-      }
-
-      async function playScare(scene, autoplay = false) {
-        // Не повторяем уже показанную сцену и не накладываем звуки.
-        if (activeScare || !scene.hidden) return;
-        activeScare = scene;
-
-        try {
-          await scene.querySelector("audio").play();
-        } catch (error) {
-          if (autoplay && error.name === "NotAllowedError") {
-            activeScare = null;
-            poster.addEventListener("click", playIntroOnClick);
-            return;
-          }
-          console.warn("Не удалось воспроизвести звук", error);
-        }
-
-        scene.addEventListener("animationend", (event) => {
-          if (event.target === scene) activeScare = null;
-        });
-        scene.hidden = false;
-      }
-
-      function bindScare(selector, scene) {
-        const button = document.querySelector(selector);
-        button.addEventListener("click", () => {
-          if (activeScare) return;
-          playScare(scene);
-          button.disabled = true;
-        });
-      }
-
-      bindScare(".emotions-trigger", emotions);
-      bindScare(".calibrate", signal);
-      playScare(intro, true);
-    </script>
   </body>
 </html>

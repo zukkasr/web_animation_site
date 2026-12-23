@@ -1,4 +1,5 @@
 body {
+  container-type: inline-size;
   margin: 0;
   background: #050505;
   color: #fff;
@@ -37,14 +38,17 @@ svg {
 
 /* В папке «эмоции» два крика начинаются на 0,14 и 1,50 с. */
 .emotions-scare {
-  background: #ff2227;
+  background: #000;
   animation: emotions-fade 2.76s 140ms ease-in-out forwards;
 }
 
+/* Оставляем глаза и зубы в кадре даже при максимальном приближении. */
 .emotions-scare img {
-  object-position: center 68%;
-  filter: grayscale(1) contrast(1.25) brightness(1.5);
-  mix-blend-mode: multiply;
+  max-width: 154vh;
+  margin-inline: auto;
+  position: relative;
+  right: 6vh;
+  object-position: center 65%;
 }
 
 @keyframes emotions-fade {
@@ -128,8 +132,18 @@ svg {
   100% { opacity: 0; visibility: hidden; }
 }
 
+/* Масштабируем плакат вместе с зонами наведения. */
 .poster {
-  min-width: 1680px;
+  --layout-width: 1680px;
+  width: var(--layout-width);
+  zoom: calc(100cqw / var(--layout-width));
+}
+
+/* Для браузеров без деления двух длин в calc(). */
+@supports not (zoom: calc(100vw / 1680px)) {
+  .poster {
+    zoom: tan(atan2(100cqw, var(--layout-width)));
+  }
 }
 
 .poster > * {
@@ -396,12 +410,16 @@ svg {
   position: absolute;
   left: 910px;
   top: 185px;
+  width: 626px;
+  aspect-ratio: 626 / 464;
   z-index: 2;
   pointer-events: none;
 }
 
 .popup-stack span {
   position: absolute;
+  width: 100%;
+  height: 100%;
 }
 
 .popup-center {
@@ -412,30 +430,30 @@ svg {
 }
 
 .popup-top-left {
-  left: -187px;
-  top: -145px;
+  left: -29.87%;
+  top: -31.25%;
   z-index: -1;
   --delay: 0.8s;
   --duration: 4s;
 }
 
 .popup-bottom-left {
-  left: -187px;
-  top: 149px;
+  left: -29.87%;
+  top: 32.11%;
   --delay: 1.6s;
   --duration: 3s;
 }
 
 .popup-top-right {
-  left: 199px;
-  top: -150px;
+  left: 31.79%;
+  top: -32.33%;
   --delay: 2.4s;
   --duration: 2s;
 }
 
 .popup-bottom-right {
-  left: 227px;
-  top: 172px;
+  left: 36.26%;
+  top: 37.07%;
   --delay: 3.2s;
   --duration: 1s;
 }
@@ -446,11 +464,11 @@ svg {
 .desktop:has(.folder-trigger:user-valid:not(:checked)) .popup-stack span::after {
   content: "";
   display: block;
-  width: 626px;
-  height: 464px;
+  width: 100%;
+  height: 100%;
   background:
-    url("../assets/error.svg") 183px 149px / 276px 145px no-repeat,
-    url("../assets/dialog.png") 0 0 / 626px 464px no-repeat;
+    url("../assets/error.svg") 52.29% 46.71% / 44.09% 31.25% no-repeat,
+    url("../assets/dialog.png") 0 0 / 100% 100% no-repeat;
   visibility: hidden;
   animation: show-window var(--duration) var(--delay);
 }
@@ -524,6 +542,14 @@ svg {
   z-index: 1;
   width: 840px;
   height: 665px;
+  overflow: hidden;
+  background: #000;
+}
+
+.face svg {
+  position: relative;
+  top: -92px;
+  width: 100%;
 }
 
 .face-closed {
@@ -559,6 +585,11 @@ svg {
   display: flex;
 }
 
+/* В макете 1680 шифр набран крупнее и занимает семь строк. */
+.codes p:nth-child(n + 8) {
+  display: none;
+}
+
 /* В каждой группе две независимые буквы и одна пара цифр. */
 .codes span {
   position: relative;
@@ -591,6 +622,11 @@ svg {
   .codes p:nth-child(5) { --row-delay: -0.9s; }
   .codes p:nth-child(6) { --row-delay: -0.4s; }
   .codes p:nth-child(7) { --row-delay: -0.7s; }
+  .codes p:nth-child(8) { --row-delay: -0.15s; }
+  .codes p:nth-child(9) { --row-delay: -0.55s; }
+  .codes p:nth-child(10) { --row-delay: -0.3s; }
+  .codes p:nth-child(11) { --row-delay: -0.85s; }
+  .codes p:nth-child(12) { --row-delay: -0.5s; }
 
   .codes span:nth-child(1)  { --slot-delay: -0.75s; }
   .codes span:nth-child(2)  { --slot-delay: -0.35s; }
@@ -1045,4 +1081,392 @@ svg {
   background: #fff;
   color: #050505;
   font: 24px/30px "VPCH2", monospace;
+}
+
+/* Общая сетка трёх макетов ноутбуков. Базовые размеры — 1440 × 900. */
+@media (1024px < width < 1680px) {
+  .poster {
+    --layout-width: 1440px;
+    --panel: 900px;
+    --print-width: 780px;
+    --folder-width: 315px;
+    --strip-height: 120px;
+    --ticker-height: 168px;
+    --ticker-font: 32px;
+    --denied-height: 104px;
+    --screen-height: 550px;
+    --ending-height: 562px;
+  }
+
+  .poster > :not(.cover, .terminal) {
+    width: 100%;
+  }
+
+  .cover,
+  .desktop,
+  .terminal {
+    height: var(--panel);
+  }
+
+  .cover {
+    grid-template-columns: 0 var(--print-width) 1fr 0;
+  }
+
+  .binary {
+    top: -36px;
+    left: -67px;
+    font-size: 145px;
+    letter-spacing: 0.08em;
+  }
+
+  .binary span {
+    flex-basis: calc(1ch + 0.08em);
+  }
+
+  .title {
+    padding: 29px 0 0 45px;
+    font-size: 162.51px;
+    -webkit-text-stroke-width: 0.133em;
+    white-space: nowrap;
+  }
+
+  .number {
+    top: 343px;
+    padding-left: 47px;
+    font-size: 677px;
+    -webkit-text-stroke-width: 0.049em;
+  }
+
+  .gaze {
+    background: #000;
+  }
+
+  .watching {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    transform: translateY(-50%);
+  }
+
+  .zone-lower-left {
+    width: var(--print-width);
+    height: var(--panel);
+  }
+
+  /* Рабочий стол */
+  .prints svg {
+    height: auto;
+  }
+
+  .prints svg:first-child { left: 8px; top: 283px; width: 358px; }
+  .prints svg:nth-child(2) { left: calc(50% - 162.5px); top: 482px; width: 325px; }
+  .prints svg:last-child { left: auto; right: 47px; top: 64px; width: 338px; }
+
+  .deleted {
+    width: 100%;
+    height: var(--strip-height);
+  }
+
+  .folders {
+    font-size: 34px;
+    line-height: 2.0625;
+  }
+
+  .folders figure {
+    top: 106px;
+    left: -21px;
+    width: var(--folder-width);
+  }
+
+  .folder-icon {
+    width: 100%;
+    height: auto;
+  }
+
+  .folders .corrupted { left: 292px; }
+  .folders .emotions { top: 420px; }
+
+  .folders figcaption,
+  .emotions figcaption {
+    inset: 66.85% 0 auto;
+    text-align: center;
+  }
+
+  .folder-trigger,
+  .emotions-trigger,
+  .corrupted .glitch {
+    top: 26.2%;
+    left: 23.6%;
+    width: 52%;
+    height: 92.8%;
+  }
+
+  .emotions-trigger {
+    height: 65%;
+  }
+
+  .popup-stack { left: 751px; top: 176px; width: 675px; }
+
+  /* Первое окно близко к правому краю, поэтому каскад раскрывается влево. */
+  .popup-top-left     { left: -38%; top: -25%; }
+  .popup-bottom-left  { left: -34%; top: 23%; }
+  .popup-top-right    { left: 11%;  top: -24%; }
+  .popup-bottom-right { left: 14%;  top: 25%; }
+
+  .warnings {
+    inset: auto 0 0;
+    height: var(--ticker-height);
+    grid-template-rows: repeat(3, 1fr);
+    font-size: var(--ticker-font);
+  }
+
+  .warnings p {
+    line-height: calc(var(--ticker-height) / 3);
+  }
+
+  /* Обе половины терминала делят одну границу направлений взгляда. */
+  .terminal {
+    --gaze-split: 345px;
+    --menu-left: 85px;
+    --menu-top: 102px;
+    grid-template-columns: 0 50% 50% 0;
+    grid-template-rows: var(--screen-height) 1fr;
+  }
+
+  .ascii {
+    height: var(--screen-height);
+    font-size: 25.58px;
+    line-height: 1;
+  }
+
+  .ascii-frames pre {
+    padding: calc(var(--screen-height) / 2 - 6em) 0 0 calc(50% - 10em);
+  }
+
+  .ascii-frames .ascii-down-left { padding-top: calc(var(--screen-height) / 2 - 4em); }
+  .ascii-frames .ascii-down-right { padding-top: calc(var(--screen-height) / 2 - 2em); }
+
+  .menu {
+    grid-template-rows: var(--menu-top) calc(var(--gaze-split) - var(--menu-top)) 1fr;
+    font-size: 38.58px;
+    line-height: 1.65;
+  }
+
+  .menu h2 {
+    padding: 8px 0 0 var(--menu-left);
+    font-size: 1.2em;
+    line-height: 1.375;
+    white-space: nowrap;
+  }
+
+  .menu ul {
+    padding-left: calc(var(--menu-left) + 1.15em);
+    grid-template-rows: repeat(3, 1.4em) 1fr;
+  }
+
+  .menu pre { padding-left: var(--menu-left); }
+
+  .alarm {
+    font-size: var(--ticker-font);
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+  }
+
+  .alarm p:nth-child(n) {
+    position: static;
+    line-height: calc((var(--panel) - var(--screen-height)) / 6);
+  }
+
+  .alarm p:nth-child(1) { margin-left: -5px; }
+  .alarm p:nth-child(2) { margin-left: -29px; }
+  .alarm p:nth-child(3) { margin-left: -38px; }
+  .alarm p:nth-child(4) { margin-left: -8px; }
+  .alarm p:nth-child(5) { margin-left: -20px; }
+  .alarm p:nth-child(6) { margin-left: -43px; }
+
+  .ears,
+  .final-eye {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* Финал */
+  .ending {
+    grid-template-columns: 64% 36%;
+    height: var(--ending-height);
+  }
+
+  .ending div {
+    position: relative;
+    min-width: 0;
+  }
+
+  .ending h2 {
+    margin: 0;
+    position: absolute;
+    top: 13.6%;
+    left: 6.73%;
+    font-size: 94px;
+    white-space: nowrap;
+  }
+
+  .command {
+    position: absolute;
+    top: 73.8%;
+    left: 6.73%;
+    margin: 0;
+    font-size: 34px;
+    white-space: nowrap;
+  }
+
+  .poster footer {
+    height: 38px;
+    padding-inline: 16px;
+    font-size: 22px;
+    line-height: 38px;
+  }
+}
+
+/* MacBook Air 11,6″ — 1366 × 768 */
+@media (1323px <= width < 1403px) {
+  .poster {
+    --layout-width: 1366px;
+    --panel: 768px;
+    --print-width: 735px;
+    --folder-width: 274px;
+    --strip-height: 102px;
+    --ticker-height: 150px;
+    --ticker-font: 31px;
+    --denied-height: 96px;
+    --screen-height: 488px;
+    --ending-height: 502px;
+  }
+
+  .title { padding: 29px 0 0 78px; font-size: 136.41px; }
+  .number { top: 296px; padding-left: 79px; font-size: 568.29px; }
+
+  .prints svg:first-child { left: -1px; top: 203px; }
+  .prints svg:nth-child(2) { top: 374px; }
+  .prints svg:last-child { right: 36px; top: 20px; }
+  .folders { font-size: 32px; }
+  .folders figure { top: 87px; left: -7px; }
+  .folders .corrupted { left: 289px; }
+  .folders .emotions { top: 351px; }
+  .popup-stack { left: 713px; top: 123px; width: 639px; }
+  .popup-top-left { top: -23%; }
+  .popup-top-right { top: -22%; }
+  .popup-bottom-right { top: 24%; }
+
+  .terminal { --gaze-split: 305px; --menu-left: 100px; --menu-top: 92px; }
+  .ascii { font-size: 24.17px; }
+  .menu { font-size: 33.94px; }
+  .ending h2 { font-size: 88px; }
+  .command { font-size: 32px; }
+}
+
+/* MacBook Pro 13″ — 1280 × 800 */
+@media (1024px < width < 1323px) {
+  .poster {
+    --layout-width: 1280px;
+    --panel: 800px;
+    --print-width: 704px;
+    --folder-width: 282px;
+    --strip-height: 104px;
+    --ticker-height: 152px;
+    --ticker-font: 30px;
+    --denied-height: 96px;
+    --screen-height: 508px;
+    --ending-height: 522px;
+  }
+
+  .title { padding: 29px 0 0 49px; font-size: 142.74px; }
+  .number { top: 308px; padding-left: 50px; font-size: 594.64px; }
+
+  .prints svg:first-child { left: -13px; top: 223px; }
+  .prints svg:nth-child(2) { top: 403px; }
+  .prints svg:last-child { right: 23px; top: 29px; }
+  .folders { font-size: 32px; }
+  .folders figure { top: 91px; left: -19px; }
+  .folders .corrupted { left: 258px; }
+  .folders .emotions { top: 369px; }
+  .popup-stack { left: 656px; top: 145px; width: 623px; }
+
+  .terminal { --gaze-split: 318px; --menu-left: 67px; --menu-top: 95px; }
+  .ascii { font-size: 23.51px; }
+  .menu { font-size: 35.44px; }
+  .ending h2 { font-size: 84px; }
+  .command { font-size: 31px; }
+}
+
+/* Шифр повторяет фрагмент шириной 840 px из первого макета.
+   Высота блока определяет, сколько строк попадёт в кадр. */
+@media (width < 1680px) {
+  .files {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: var(--denied-height) minmax(0, 1fr);
+    height: var(--panel);
+  }
+
+  .denied {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 100%;
+  }
+
+  .face,
+  .face svg {
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .codes {
+    position: relative;
+    inset: auto;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .codes p {
+    --unit: calc(100cqw / 840);
+    position: relative;
+    left: calc(-83 * var(--unit));
+    top: calc(19 * var(--unit));
+    width: max-content;
+    font-size: calc(128 * var(--unit));
+    line-height: calc(95 * var(--unit));
+  }
+
+  .codes p:nth-child(n + 8) { display: flex; }
+}
+
+/* Размеры секции с черепом на планшетах и телефонах. */
+@media (width <= 1024px) {
+  .files {
+    --unit: calc(var(--layout-width) / 1024);
+    --denied-height: calc(84 * var(--unit));
+    --panel: calc(768 * var(--unit));
+  }
+}
+
+@media (width <= 896px) {
+  .files {
+    --unit: calc(var(--layout-width) / 768);
+    --denied-height: calc(57 * var(--unit));
+    --face-height: calc(780 * var(--unit));
+    --panel: calc(1237 * var(--unit));
+    grid-template-columns: 100%;
+    grid-template-rows: var(--denied-height) var(--face-height) minmax(0, 1fr);
+  }
+}
+
+@media (width <= 571px) {
+  .files {
+    --unit: calc(var(--layout-width) / 375);
+    --denied-height: calc(28 * var(--unit));
+    --face-height: calc(410 * var(--unit));
+    --panel: calc(728 * var(--unit));
+  }
 }

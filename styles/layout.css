@@ -1,0 +1,1048 @@
+body {
+  margin: 0;
+  background: #050505;
+  color: #fff;
+  font: 400 35px/1 "Defectica", sans-serif;
+}
+
+svg {
+  display: block;
+  overflow: hidden;
+}
+
+/* Скримеры. Кадр появляется после запуска соответствующей дорожки. */
+.scare {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  background: #050505;
+  animation: close-scare 1.34s ease-in-out forwards;
+}
+
+.scare img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.intro-mask {
+  object-position: center 54%;
+  filter: grayscale(1) contrast(1.55) brightness(1.35);
+}
+
+/* В папке «эмоции» два крика начинаются на 0,14 и 1,50 с. */
+.emotions-scare {
+  background: #ff2227;
+  animation: emotions-fade 2.76s 140ms ease-in-out forwards;
+}
+
+.emotions-scare img {
+  object-position: center 68%;
+  filter: grayscale(1) contrast(1.25) brightness(1.5);
+  mix-blend-mode: multiply;
+}
+
+@keyframes emotions-fade {
+  0%, 82% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* Первые 240 мс калибровки видны только помехи. */
+.signal-scare {
+  background: #0a0094;
+  animation: signal-loss 2.95s 240ms ease-out forwards;
+}
+
+.signal-scare img {
+  object-position: center 58%;
+  filter: grayscale(1) contrast(1.35);
+  mix-blend-mode: luminosity;
+}
+
+.signal-scare::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(transparent 0 3px, #0007 3px 5px);
+}
+
+@keyframes signal-loss {
+  0%, 32% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-mask {
+    animation: mask-shake 200ms step-end forwards;
+  }
+
+  .emotions-scare img {
+    animation: emotions-zoom 1.36s 140ms step-end 2 forwards;
+  }
+
+  .signal-scare img {
+    animation: signal-jump 400ms 240ms step-end forwards;
+  }
+
+  body:has(.signal-scare:not([hidden])) .menu::before {
+    animation: vhs-noise 600ms step-end infinite, tune-screen 240ms;
+  }
+}
+
+@keyframes emotions-zoom {
+  0%   { transform: scale(1.02); }
+  4%   { transform: translate(-8px, -4px) scale(1.12); }
+  8%   { transform: translate(4px, 3px) scale(1.06); }
+  12%  { transform: translate(-2px, 0) scale(1.09); }
+  16%  { transform: scale(1.08); }
+}
+
+@keyframes tune-screen {
+  0%, 100% { opacity: 0.15; }
+  70% { opacity: 0.9; }
+}
+
+@keyframes signal-jump {
+  0%   { transform: translateX(4%) scale(1.1); }
+  15%  { transform: translateX(-6%) scale(1.14); }
+  30%  { transform: translateX(2%) scale(1.08); }
+  50%  { transform: translateX(-1%) scale(1.05); }
+  100% { transform: none; }
+}
+
+@keyframes mask-shake {
+  0%   { transform: scale(1.03); }
+  25%  { transform: translate(-7px, 4px) scale(1.08); }
+  50%  { transform: translate(5px, -6px) scale(1.12); }
+  75%  { transform: translate(-3px, 2px) scale(1.1); }
+  100% { transform: scale(1.12); }
+}
+
+@keyframes close-scare {
+  0%, 61% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+.poster {
+  min-width: 1680px;
+}
+
+.poster > * {
+  position: relative;
+  overflow: hidden;
+}
+
+.poster > :not(.cover, .terminal) {
+  box-sizing: border-box;
+  width: 1680px;
+  margin-inline: auto;
+}
+
+/* Обложка */
+.cover {
+  display: grid;
+  grid-template-columns: 1fr 910px 770px 1fr;
+  height: 900px;
+}
+
+.cover-print {
+  position: relative;
+  overflow: hidden;
+  background: #900101;
+  color: #000;
+}
+
+.binary {
+  position: absolute;
+  top: -49px;
+  left: -12px;
+  display: flex;
+  font-size: 150px;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.binary span {
+  flex: 0 0 1ch;
+  min-width: 0;
+  word-break: break-all;
+}
+
+/* Две одинаковые последовательности сменяют друг друга без разрыва. */
+.binary span::before,
+.binary span::after {
+  content: attr(data-bits);
+  display: block;
+}
+
+.binary span:nth-child(1)  { --period: 18s; }
+.binary span:nth-child(2)  { --period: 12s; }
+.binary span:nth-child(3)  { --period: 23s; }
+.binary span:nth-child(4)  { --period: 15s; }
+.binary span:nth-child(5)  { --period: 20s; }
+.binary span:nth-child(6)  { --period: 11s; }
+.binary span:nth-child(7)  { --period: 17s; }
+.binary span:nth-child(8)  { --period: 25s; }
+.binary span:nth-child(9)  { --period: 14s; }
+.binary span:nth-child(10) { --period: 21s; }
+.binary span:nth-child(11) { --period: 13s; }
+.binary span:nth-child(12) { --period: 19s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .binary span {
+    animation: binary-fall var(--period) linear infinite;
+  }
+}
+
+@keyframes binary-fall {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+
+.title,
+.number {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding-left: 16px;
+}
+
+.title {
+  top: 0;
+  padding-top: 16px;
+  color: #fff;
+  font-size: 180px;
+  letter-spacing: 0.27em;
+  -webkit-text-stroke: 24px;
+}
+
+.number {
+  top: 354px;
+  bottom: 0;
+  font-size: 700px;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 34px;
+}
+
+/* Взгляд на обложке */
+.gaze {
+  position: relative;
+}
+
+.watching {
+  pointer-events: none;
+}
+
+/* Первый кадр остаётся видимым в центре и на устройствах без курсора. */
+.watching use:not(:first-child) {
+  visibility: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gaze-zones span {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Между секторами остаётся область прямого взгляда. */
+  .zone-up {
+    clip-path: polygon(0 0, 100% 0, 60% 42%, 40% 42%);
+  }
+
+  .zone-right {
+    clip-path: polygon(100% 0, 100% 100%, 60% 58%, 60% 42%);
+  }
+
+  .zone-down {
+    clip-path: polygon(100% 100%, 0 100%, 40% 58%, 60% 58%);
+  }
+
+  .zone-left {
+    clip-path: polygon(0 100%, 0 0, 40% 42%, 40% 58%);
+  }
+
+  /* Продолжение левого сектора под обложкой, за папками и окном. */
+  .zone-lower-left {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 845px;
+    height: 845px;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+
+  /* Два кадра взгляда влево отличаются наклоном зрачков. */
+  .cover:has(.margin-left:hover, .title:hover) .look-far-left,
+  .cover:has(.number:hover, .zone-left:hover) .look-left,
+  .poster:has(.zone-lower-left:hover, .folders figure:hover) .look-left,
+  .cover:has(.zone-up:hover) .look-up,
+  .cover:has(.zone-right:hover, .margin-right:hover) .look-right,
+  .cover:has(.zone-down:hover) .look-down,
+  .poster:hover:not(:has(.cover:hover, .zone-lower-left:hover, .folders figure:hover)) .look-down {
+    visibility: visible;
+  }
+}
+
+/* Рабочий стол */
+.desktop {
+  height: 980px;
+  background: #050505;
+  isolation: isolate;
+}
+
+.prints svg {
+  position: absolute;
+  width: 397.79px;
+  height: 520.876px;
+  mix-blend-mode: hard-light;
+  opacity: 0.54;
+}
+
+.prints svg:first-child {
+  left: 23.57px;
+  top: 307.55px;
+  transform: rotate(30deg);
+}
+
+.prints svg:nth-child(2) {
+  left: 711.12px;
+  top: 449.98px;
+  transform: rotate(-21deg);
+}
+
+.prints svg:last-child {
+  left: 1243.08px;
+  top: 122.54px;
+  transform: rotate(22deg);
+}
+
+.deleted {
+  position: relative;
+  width: 1680px;
+  background: #9c0000;
+}
+
+.folders {
+  font: 32px/66px "VPCH2", monospace;
+}
+
+.folders figure,
+.folders figcaption {
+  position: absolute;
+}
+
+.folders figure {
+  left: -30px;
+  top: 115px;
+}
+
+.folder-icon {
+  width: 325.987px;
+  height: 301.839px;
+  mix-blend-mode: color-dodge;
+}
+
+.folders figcaption {
+  left: 114px;
+  top: 207px;
+}
+
+.folders .corrupted { left: 305px; }
+
+.folder-trigger,
+.emotions-trigger,
+.corrupted .glitch {
+  position: absolute;
+  top: 79px;
+  left: 77px;
+}
+
+.folder-trigger,
+.emotions-trigger {
+  appearance: none;
+  z-index: 1;
+  width: 169px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.folder-trigger { height: 280px; }
+.emotions-trigger { height: 190px; }
+
+.folder-trigger,
+.emotions-trigger:enabled {
+  cursor: pointer;
+}
+
+.folder-trigger:focus-visible,
+.emotions-trigger:focus-visible {
+  outline: 2px dashed white;
+  outline-offset: 4px;
+}
+
+.folders .emotions { top: 490px; }
+.emotions figcaption { left: 122px; top: 210px; }
+
+/* Первое окно стоит на месте исходного сообщения в макете.
+   Остальные окна смещены относительно него. */
+.popup-stack {
+  position: absolute;
+  left: 910px;
+  top: 185px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.popup-stack span {
+  position: absolute;
+}
+
+.popup-center {
+  left: 0;
+  top: 0;
+  --delay: 0s;
+  --duration: 5s;
+}
+
+.popup-top-left {
+  left: -187px;
+  top: -145px;
+  z-index: -1;
+  --delay: 0.8s;
+  --duration: 4s;
+}
+
+.popup-bottom-left {
+  left: -187px;
+  top: 149px;
+  --delay: 1.6s;
+  --duration: 3s;
+}
+
+.popup-top-right {
+  left: 199px;
+  top: -150px;
+  --delay: 2.4s;
+  --duration: 2s;
+}
+
+.popup-bottom-right {
+  left: 227px;
+  top: 172px;
+  --delay: 3.2s;
+  --duration: 1s;
+}
+
+/* Чередуем два слоя, чтобы каждое нажатие заново запускало анимацию.
+   :user-valid исключает запуск при первом открытии страницы. */
+.desktop:has(.folder-trigger:checked) .popup-stack span::before,
+.desktop:has(.folder-trigger:user-valid:not(:checked)) .popup-stack span::after {
+  content: "";
+  display: block;
+  width: 626px;
+  height: 464px;
+  background:
+    url("../assets/error.svg") 183px 149px / 276px 145px no-repeat,
+    url("../assets/dialog.png") 0 0 / 626px 464px no-repeat;
+  visibility: hidden;
+  animation: show-window var(--duration) var(--delay);
+}
+
+@keyframes show-window {
+  from, to { visibility: visible; }
+}
+
+/* Бегущие строки */
+.warnings p,
+.alarm p {
+  display: flex;
+  width: max-content;
+  white-space: pre;
+  line-height: 62px;
+}
+
+.warnings {
+  position: absolute;
+  inset: 782px 0 0;
+  display: grid;
+  grid-auto-rows: 61px;
+  overflow: hidden;
+  color: #000;
+  background: #ac0007;
+}
+
+/* Обе половины ленты одинаковые и шире видимой области. */
+.warnings p::before,
+.warnings p::after,
+.alarm p::before,
+.alarm p::after {
+  --phrase: attr(data-phrase) var(--separator, "  /  ");
+  content: var(--phrase) var(--phrase) var(--phrase) var(--phrase) var(--phrase)
+           var(--phrase) var(--phrase) var(--phrase) var(--phrase) var(--phrase);
+}
+
+.warnings p:first-child { margin-left: -13px; }
+.warnings p:nth-child(2) { margin-left: -16px; }
+.warnings p:last-child { margin-left: -6px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .warnings p,
+  .alarm p {
+    animation: ticker-right var(--ticker-duration, 20s) linear infinite;
+  }
+
+  .warnings p:nth-child(even),
+  .alarm p:nth-child(even) {
+    animation-direction: reverse;
+  }
+}
+
+@keyframes ticker-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* Системные файлы */
+.files {
+  background: #9c0000;
+}
+
+.denied {
+  width: 1680px;
+  background: #050505;
+}
+
+.face {
+  position: relative;
+  z-index: 1;
+  width: 840px;
+  height: 665px;
+}
+
+.face-closed {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .face-closed {
+    animation: skull-loop 2.2s step-end infinite;
+  }
+}
+
+/* При смыкании челюсти череп резко вздрагивает и возвращается на место. */
+@keyframes skull-loop {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; x: -3px; y: -5px; }
+  52% { x: 2px;  y: 3px; }
+  54% { x: -2px; y: -2px; }
+  56% { x: 1px;  y: 1px; }
+  58% { x: 0;    y: 0; }
+}
+
+.codes {
+  position: absolute;
+  top: 145px;
+  left: 757px;
+  font-size: 128px;
+  line-height: 95px;
+  color: #000;
+}
+
+.codes p {
+  display: flex;
+}
+
+/* В каждой группе две независимые буквы и одна пара цифр. */
+.codes span {
+  position: relative;
+}
+
+.codes span:nth-child(3n) {
+  margin-right: 0.2em;
+}
+
+/* Исходные символы задают ширину, замены появляются поверх них. */
+@media (prefers-reduced-motion: no-preference) {
+  .codes span {
+    animation: change-code 8s step-end infinite;
+    animation-delay: calc(var(--row-delay) + var(--slot-delay));
+  }
+
+  .codes span::after {
+    content: var(--symbol, "");
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    color: #000;
+  }
+
+  .codes p:nth-child(1) { --row-delay: -0.8s; }
+  .codes p:nth-child(2) { --row-delay: -0.25s; }
+  .codes p:nth-child(3) { --row-delay: -0.6s; }
+  .codes p:nth-child(4) { --row-delay: -0.1s; }
+  .codes p:nth-child(5) { --row-delay: -0.9s; }
+  .codes p:nth-child(6) { --row-delay: -0.4s; }
+  .codes p:nth-child(7) { --row-delay: -0.7s; }
+
+  .codes span:nth-child(1)  { --slot-delay: -0.75s; }
+  .codes span:nth-child(2)  { --slot-delay: -0.35s; }
+  .codes span:nth-child(3)  { --slot-delay: -0.9s; }
+  .codes span:nth-child(4)  { --slot-delay: -0.15s; }
+  .codes span:nth-child(5)  { --slot-delay: -0.6s; }
+  .codes span:nth-child(6)  { --slot-delay: 0s; }
+  .codes span:nth-child(7)  { --slot-delay: -0.45s; }
+  .codes span:nth-child(8)  { --slot-delay: -0.8s; }
+  .codes span:nth-child(9)  { --slot-delay: -0.25s; }
+  .codes span:nth-child(10) { --slot-delay: -0.65s; }
+  .codes span:nth-child(11) { --slot-delay: -0.1s; }
+  .codes span:nth-child(12) { --slot-delay: -0.5s; }
+}
+
+@keyframes change-code {
+  0%, 100% { color: #000; --symbol: ""; }
+  25% { color: transparent; --symbol: attr(data-a); }
+  50% { color: transparent; --symbol: attr(data-b); }
+  75% { color: transparent; --symbol: attr(data-c); }
+}
+
+/* Терминал */
+.terminal {
+  --gaze-split: 365px;
+  display: grid;
+  grid-template-columns: 1fr 840px 840px 1fr;
+  grid-template-rows: 575px 305px;
+  background: #050505;
+}
+
+.terminal .margin-left {
+  grid-area: 1 / 1 / 3 / 2;
+}
+
+.terminal .margin-right {
+  grid-area: 1 / 4 / 3 / 5;
+}
+
+.terminal .margin-right .aim-down-right {
+  display: block;
+  margin-top: var(--gaze-split);
+  height: calc(100% - var(--gaze-split));
+}
+
+/* Глаз из символов */
+.ascii {
+  position: relative;
+  z-index: 1;
+  height: 590px;
+  overflow: hidden;
+  background: #050505;
+  font: 24.362px/24px "VPCH2", monospace;
+  letter-spacing: 0.25em;
+}
+
+.ascii-frames {
+  pointer-events: none;
+}
+
+.ascii-frames pre {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 153px 0 0 176px;
+  overflow: hidden;
+}
+
+.ascii-up-left    { opacity: var(--up-left, 0); }
+.ascii-up         { opacity: var(--up, 0); }
+.ascii-right      { opacity: var(--rest, 1); }
+.ascii-down-left  { opacity: var(--down-left, 0); }
+.ascii-down       { opacity: var(--down, 0); }
+.ascii-down-right { opacity: var(--down-right, 0); }
+
+.ascii-frames .ascii-down-left { padding-top: 201px; }
+.ascii-frames .ascii-down-right { padding-top: 249px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .ascii-zones {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: var(--gaze-split) 1fr;
+  }
+
+  /* Другие направления заменяют исходный взгляд вправо. */
+  .poster:has(.cover:hover, .desktop:hover, .denied:hover, .face:hover, .aim-up:hover) .ascii {
+    --rest: 0;
+    --up: 1;
+  }
+
+  .terminal:has(.margin-left:hover, .aim-up-left:hover) .ascii {
+    --rest: 0;
+    --up-left: 1;
+  }
+
+  .terminal:has(.aim-down-left:hover) .ascii {
+    --rest: 0;
+    --down-left: 1;
+  }
+
+  .poster:has(.aim-down:hover, .alarm:hover, .ending div:hover, footer:hover) .ascii {
+    --rest: 0;
+    --down: 1;
+  }
+
+  .poster:has(.aim-down-right:hover, .menu pre:hover, .ears:hover, .ending svg:hover) .ascii {
+    --rest: 0;
+    --down-right: 1;
+  }
+}
+
+/* Экран телевизора */
+.menu {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 122px calc(var(--gaze-split) - 122px) 1fr;
+  background: repeating-linear-gradient(#0a0094 0 2px, #09008c 2px 3px);
+  font: 40px/66px "VPCH2", monospace;
+  letter-spacing: 0.23em;
+}
+
+.menu::before,
+.menu::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.15;
+}
+
+/* Разные размеры узоров разбивают шум на короткие штрихи. */
+.menu::before {
+  inset: -64px;
+  background-image:
+    repeating-radial-gradient(ellipse 4.3px 0.41px at 24% 61%, #000 0 45%, #fff 55% 100%),
+    repeating-radial-gradient(ellipse 6.7px 0.23px at 81% 32%, #000 0 40%, #fff 60% 100%),
+    repeating-radial-gradient(ellipse 2.3px 0.19px at 47% 85%, #333 0 35%, #ccc 65% 100%);
+  background-size: 173px 71px, 131px 97px, 89px 53px;
+  background-blend-mode: difference;
+}
+
+/* Полоса помех проходит сверху вниз и уходит за край экрана. */
+.menu::after {
+  inset: -100% 0 0;
+  background: linear-gradient(
+    transparent 44%,
+    #fff5 49%,
+    #0006 49.5%,
+    #fffa 49.7%,
+    transparent 50%,
+    #fff4 51%,
+    transparent 54%
+  );
+  transform: translateY(-10%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu::before {
+    animation: vhs-noise 600ms step-end infinite;
+  }
+
+  .menu::after {
+    animation: vhs-tracking 4.8s linear infinite;
+  }
+}
+
+@keyframes vhs-noise {
+  0%    { transform: translate(0, 0); }
+  12.5% { transform: translate(-43px, 17px); }
+  25%   { transform: translate(28px, -39px); }
+  37.5% { transform: translate(-17px, 52px); }
+  50%   { transform: translate(56px, 23px); }
+  62.5% { transform: translate(-32px, -49px); }
+  75%   { transform: translate(13px, 37px); }
+  87.5% { transform: translate(47px, -12px); }
+}
+
+@keyframes vhs-tracking {
+  from { transform: translateY(-10%); }
+  to   { transform: translateY(60%); }
+}
+
+.menu h2 {
+  padding: 25px 0 0 118px;
+  font-size: 48px;
+  letter-spacing: 0.12em;
+}
+
+.menu ul {
+  display: grid;
+  grid-template-rows: 55px 59px 52px 77px;
+  padding-left: 177px;
+}
+
+.calibrate {
+  all: unset;
+  position: relative;
+}
+
+.calibrate:enabled {
+  cursor: pointer;
+}
+
+.calibrate:enabled:is(:hover, :focus-visible)::before {
+  content: "►";
+  position: absolute;
+  right: 100%;
+  padding-right: 12px;
+}
+
+.menu pre {
+  padding-left: 118px;
+}
+
+.menu pre span {
+  display: inline-block;
+  pointer-events: none;
+  transform-origin: left center;
+}
+
+.arrows {
+  transform: translate(1px, -2px) scale(1.26, 1.17);
+}
+
+.enter {
+  transform: translate(2px, 1px) scaleY(0.56);
+}
+
+/* Строки под глазом */
+.alarm {
+  --separator: " / ";
+  --ticker-duration: 12s;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  color: #b50008;
+}
+
+.alarm p {
+  position: absolute;
+  left: -123px;
+}
+
+/* Более длинной фразе нужно больше времени на проход. */
+.alarm p:nth-child(even) {
+  --ticker-duration: 24s;
+}
+
+.alarm p:nth-child(1) { top: 15px; }
+.alarm p:nth-child(2) { top: 54px; left: -264px; }
+.alarm p:nth-child(3) { top: 105px; }
+.alarm p:nth-child(4) { top: 153px; left: -291px; }
+.alarm p:nth-child(5) { top: 207px; left: -88px; }
+.alarm p:nth-child(6) { top: 252px; left: -264px; }
+
+/* Уши */
+.ears {
+  background: #b50008;
+}
+
+.ear {
+  pointer-events: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ears use:hover + .ear {
+    animation: ear-shake 320ms step-end infinite;
+  }
+}
+
+/* Сдвигаем SVG по целым пикселям без промежуточных кадров. */
+@keyframes ear-shake {
+  0%    { x: -3px; y: 1px; }
+  12.5% { x: 2px;  y: -2px; }
+  25%   { x: -2px; y: 0; }
+  37.5% { x: 3px;  y: 1px; }
+  50%   { x: -1px; y: -2px; }
+  62.5% { x: 2px;  y: 2px; }
+  75%   { x: -3px; y: -1px; }
+  87.5% { x: 1px;  y: 0; }
+}
+
+/* Финал */
+.ending {
+  display: grid;
+  grid-template-columns: 1100px 580px;
+  height: 620px;
+  line-height: 1.1;
+}
+
+.ending div {
+  background: #9c0000;
+}
+
+.ending h2 {
+  margin: 90px 0 0 60px;
+  font-size: 105px;
+}
+
+.command {
+  margin: 130px 0 0 68px;
+  color: #050505;
+}
+
+.command-line {
+  display: none;
+}
+
+/* 32 символа, перенос строки и ещё 46 символов. */
+@property --typed {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 79;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .command {
+    --second-line: clamp(0, var(--typed) - 32, 1);
+    animation: type-command 10s linear infinite;
+  }
+
+  /* Для экранных дикторов оставляем исходный текст целиком. */
+  .command-copy {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .command-line {
+    --offset: 0;
+    --cursor: calc(1 - var(--second-line));
+    display: block;
+    height: 1.1em;
+    white-space: pre;
+  }
+
+  .command-line:last-child {
+    --offset: 33;
+    --cursor: var(--second-line);
+  }
+
+  /* Скрытые символы не занимают места, поэтому курсор всегда за последней буквой. */
+  .command-line span {
+    --index: sibling-index();
+    font-size: clamp(0em, (var(--typed) - var(--offset) - var(--index) + 1) * 1em, 1em);
+  }
+
+  .command-line::after {
+    content: "";
+    position: absolute;
+    width: calc(3px * var(--cursor));
+    height: 0.85em;
+    margin: 0.1em 0 0 2px;
+    background: currentColor;
+    animation: blink-cursor 1s step-end infinite;
+  }
+}
+
+/* Номер символа для браузеров без sibling-index(). */
+@supports not (width: calc(sibling-index() * 1px)) {
+  .command-line span { --index: calc(var(--tens, 0) + var(--units)); }
+  .command-line span:nth-child(n + 11) { --tens: 10; }
+  .command-line span:nth-child(n + 21) { --tens: 20; }
+  .command-line span:nth-child(n + 31) { --tens: 30; }
+  .command-line span:nth-child(n + 41) { --tens: 40; }
+  .command-line span:nth-child(10n + 1) { --units: 1; }
+  .command-line span:nth-child(10n + 2) { --units: 2; }
+  .command-line span:nth-child(10n + 3) { --units: 3; }
+  .command-line span:nth-child(10n + 4) { --units: 4; }
+  .command-line span:nth-child(10n + 5) { --units: 5; }
+  .command-line span:nth-child(10n + 6) { --units: 6; }
+  .command-line span:nth-child(10n + 7) { --units: 7; }
+  .command-line span:nth-child(10n + 8) { --units: 8; }
+  .command-line span:nth-child(10n + 9) { --units: 9; }
+  .command-line span:nth-child(10n)     { --units: 10; }
+}
+
+@keyframes type-command {
+  0%, 4%, 97%, 100% { --typed: 0; }
+  59%, 77% { --typed: 79; }
+}
+
+@keyframes blink-cursor {
+  50% { opacity: 0; }
+}
+
+/* Нижний глаз. За пределами изображения направление задают соседние блоки. */
+.final-eye {
+  background: #030303;
+  isolation: isolate;
+}
+
+.eye-frames {
+  /* Сохраняем фон прямого взгляда даже у кадров с более тёмной подложкой. */
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+
+.eye-center   { opacity: var(--center, 1); }
+.eye-up-left  { opacity: var(--up-left, 0); }
+.eye-up       { opacity: var(--up, 0); }
+.eye-up-right { opacity: var(--up-right, 0); }
+.eye-left     { opacity: var(--left, 0); }
+.eye-right    { opacity: var(--right, 0); }
+.eye-down     { opacity: var(--down, 0); }
+
+@media (hover: hover) and (pointer: fine) {
+  .poster:has(.ascii:hover, .alarm:hover, .terminal .margin-left:hover,
+              .ears g:first-child:hover, .target-up-left:hover) .final-eye {
+    --center: 0;
+    --up-left: 1;
+  }
+
+  .poster:has(.cover:hover, .desktop:hover, .files:hover, .menu:hover,
+              .ears g:nth-child(2):hover, .target-up:hover) .final-eye {
+    --center: 0;
+    --up: 1;
+  }
+
+  .poster:has(.terminal .margin-right:hover, .ears g:last-child:hover,
+              .target-up-right:hover) .final-eye {
+    --center: 0;
+    --up-right: 1;
+  }
+
+  .ending:has(div:hover, .target-left:hover) .final-eye {
+    --center: 0;
+    --left: 1;
+  }
+
+  .final-eye:has(.target-right:hover) {
+    --center: 0;
+    --right: 1;
+  }
+
+  .poster:has(footer:hover, .target-down:hover) .final-eye {
+    --center: 0;
+    --down: 1;
+  }
+}
+
+.poster footer {
+  display: flex;
+  justify-content: space-between;
+  height: 30px;
+  padding: 0 11px;
+  background: #fff;
+  color: #050505;
+  font: 24px/30px "VPCH2", monospace;
+}

@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Протокол 73 — Петровский Анатолий</title>
+    <link rel="preload" as="image" href="assets/intro-mask.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/dialog.png" />
+    <link rel="preload" as="image" href="assets/error.svg" />
+    <link rel="stylesheet" href="styles/style.css" />
+  </head>
+  <body>
+    <!-- Фото Rob Griffin: https://unsplash.com/photos/ZexcgDDWGl4
+         Звук Breviceps, CC0: https://freesound.org/s/587354/ -->
+    <div class="scare intro" aria-hidden="true" hidden>
+      <img class="intro-mask" src="assets/intro-mask.jpg" alt="" fetchpriority="high" />
+      <audio preload="auto" src="assets/intro-scream.wav"></audio>
+    </div>
+
+    <!-- Фото Rob Griffin: https://unsplash.com/photos/nZLGWDC8oWM -->
+    <div class="scare emotions-scare" aria-hidden="true" hidden>
+      <img src="assets/error-mask.jpg" alt="" />
+      <audio preload="auto" src="assets/emotions.mp3"></audio>
+    </div>
+
+    <!-- Фото Rob Griffin: https://unsplash.com/photos/7ZhPBOczLnI -->
+    <div class="scare signal-scare" aria-hidden="true" hidden>
+      <img src="assets/signal-mask.jpg" alt="" />
+      <audio preload="auto" src="assets/calibration.mp3"></audio>
+    </div>
+
+    <main class="poster">
+      <header class="cover">
+        <span class="margin-left" aria-hidden="true"></span>
+        <div class="cover-print">
+          <div class="binary" aria-hidden="true">
+            <span data-bits="100110101001"></span>
+            <span data-bits="011001100110"></span>
+            <span data-bits="010110011010"></span>
+            <span data-bits="101000101001"></span>
+            <span data-bits="111011010110"></span>
+            <span data-bits="000110011101"></span>
+            <span data-bits="101001100010"></span>
+            <span data-bits="010111010101"></span>
+            <span data-bits="101000101001"></span>
+            <span data-bits="101101010110"></span>
+            <span data-bits="010010101001"></span>
+            <span data-bits="101100101010"></span>
+          </div>
+          <h1 aria-label="Протокол 73">
+            <span class="title">ПРОТО<br />КОЛ</span>
+            <span class="number">73</span>
+          </h1>
+        </div>
+        <div class="gaze">
+          <div class="gaze-zones" aria-hidden="true">
+            <span class="zone-up"></span>
+            <span class="zone-right"></span>
+            <span class="zone-down"></span>
+            <span class="zone-left"></span>
+          </div>
+          <svg class="watching" viewBox="0 0 770 900" role="img" aria-label="Глаза следят за курсором">
+            <use href="#eyes" x="-51" y="-335" />
+            <use class="look-up" href="#eyes-up" />
+            <use class="look-right" href="#eyes-right" />
+            <use class="look-down" href="#eyes-down" />
+            <use class="look-left" href="#eyes-left" />
+            <use class="look-far-left" href="#eyes-far-left" />
+          </svg>
+        </div>
+        <span class="margin-right" aria-hidden="true"></span>
+      </header>
+
+      <section class="desktop" aria-label="Он следит">
+        <div class="prints" aria-hidden="true">
+          <svg><use href="#hand" /></svg>
+          <svg><use href="#hand" /></svg>
+          <svg><use href="#hand" /></svg>
+        </div>
+        <svg class="deleted" viewBox="0 0 1680 130" role="img" aria-label="Данные удалены">
+          <use href="#deleted" x="-33.36" y="4" />
+          <use href="#deleted" x="570.64" />
+          <use href="#deleted" x="1174.64" y="-4" />
+        </svg>
+        <span class="zone-lower-left" aria-hidden="true"></span>
+        <div class="folders">
+          <figure class="system">
+            <svg class="folder-icon" aria-hidden="true"><use href="#folder" /></svg>
+            <figcaption>система</figcaption>
+          </figure>
+          <figure class="corrupted">
+            <input
+              class="folder-trigger"
+              type="checkbox"
+              autocomplete="off"
+              aria-label="Открыть папку «Уходи отсюда» и запустить каскад окон «Критическая ошибка»"
+            />
+            <svg class="glitch" width="169" height="280" aria-hidden="true">
+              <use href="#leave" />
+            </svg>
+            <svg class="folder-icon" aria-hidden="true"><use href="#folder" /></svg>
+          </figure>
+          <figure class="emotions">
+            <button type="button" class="emotions-trigger" aria-label="Открыть папку «эмоции»"></button>
+            <svg class="folder-icon" aria-hidden="true"><use href="#folder" /></svg>
+            <figcaption>эмоции</figcaption>
+          </figure>
+        </div>
+        <div class="popup-stack" aria-hidden="true">
+          <span class="popup-center"></span>
+          <span class="popup-top-left"></span>
+          <span class="popup-bottom-left"></span>
+          <span class="popup-top-right"></span>
+          <span class="popup-bottom-right"></span>
+        </div>
+        <div class="warnings" aria-hidden="true">
+          <p data-phrase="ОН СЛЕДИТ"></p>
+          <p data-phrase="ОН УПРАВЛЯЕТ"></p>
+          <p data-phrase="ОН ВЕЗДЕ"></p>
+        </div>
+      </section>
+
+      <section class="files" aria-label="Системные файлы">
+        <svg class="denied" viewBox="0 0 1680 125" role="img" aria-label="Доступ запрещён">
+          <use href="#denied" x="-42.41" />
+          <use href="#denied" x="573.59" />
+          <use href="#denied" x="1189.59" />
+        </svg>
+        <svg class="face" viewBox="0 92 840 665" role="img" aria-label="Белый череп открывает и закрывает рот">
+          <use href="#face" />
+          <use class="face-closed" href="#face-closed" />
+        </svg>
+        <div class="codes" aria-hidden="true">
+          <p>
+            <span data-a="H" data-b="V" data-c="N">A</span><span data-a="X" data-b="T" data-c="P">B</span><span data-a="16" data-b="91" data-c="41">81</span>
+            <span data-a="N" data-b="A" data-c="Y">H</span><span data-a="V" data-b="U" data-c="X">D</span><span data-a="51" data-b="64" data-c="31">17</span>
+            <span data-a="Q" data-b="G" data-c="C">O</span><span data-a="G" data-b="O" data-c="Q">C</span><span data-a="96" data-b="48" data-c="73">82</span>
+            <span data-a="U" data-b="L" data-c="Z">X</span><span data-a="T" data-b="E" data-c="J">F</span><span data-a="87" data-b="26" data-c="95">73</span>
+          </p>
+          <p>
+            <span data-a="Y" data-b="B" data-c="R">K</span><span data-a="A" data-b="H" data-c="N">D</span><span data-a="73" data-b="84" data-c="56">29</span>
+            <span data-a="Q" data-b="G" data-c="O">M</span><span data-a="Z" data-b="U" data-c="T">P</span><span data-a="68" data-b="93" data-c="27">04</span>
+            <span data-a="T" data-b="U" data-c="S">Z</span><span data-a="A" data-b="B" data-c="K">R</span><span data-a="18" data-b="51" data-c="14">61</span>
+            <span data-a="D" data-b="P" data-c="H">V</span><span data-a="K" data-b="X" data-c="Z">T</span><span data-a="23" data-b="57" data-c="69">98</span>
+          </p>
+          <p>
+            <span data-a="V" data-b="A" data-c="H">N</span><span data-a="P" data-b="K" data-c="Y">X</span><span data-a="45" data-b="62" data-c="89">73</span>
+            <span data-a="U" data-b="T" data-c="Z">B</span><span data-a="L" data-b="E" data-c="S">F</span><span data-a="96" data-b="83" data-c="40">52</span>
+            <span data-a="G" data-b="O" data-c="C">Q</span><span data-a="J" data-b="F" data-c="E">L</span><span data-a="71" data-b="16" data-c="81">19</span>
+            <span data-a="O" data-b="G" data-c="Q">C</span><span data-a="A" data-b="M" data-c="H">W</span><span data-a="39" data-b="47" data-c="52">06</span>
+          </p>
+          <p>
+            <span data-a="Z" data-b="U" data-c="B">T</span><span data-a="K" data-b="X" data-c="Y">R</span><span data-a="96" data-b="32" data-c="67">48</span>
+            <span data-a="F" data-b="L" data-c="E">J</span><span data-a="U" data-b="V" data-c="R">K</span><span data-a="18" data-b="61" data-c="14">91</span>
+            <span data-a="H" data-b="Y" data-c="N">A</span><span data-a="M" data-b="Q" data-c="G">W</span><span data-a="82" data-b="59" data-c="93">37</span>
+            <span data-a="V" data-b="B" data-c="K">Y</span><span data-a="K" data-b="T" data-c="N">D</span><span data-a="53" data-b="47" data-c="82">65</span>
+          </p>
+          <p>
+            <span data-a="U" data-b="T" data-c="Z">P</span><span data-a="G" data-b="O" data-c="Q">C</span><span data-a="38" data-b="96" data-c="57">02</span>
+            <span data-a="N" data-b="R" data-c="K">X</span><span data-a="E" data-b="F" data-c="B">S</span><span data-a="75" data-b="23" data-c="49">86</span>
+            <span data-a="A" data-b="V" data-c="N">H</span><span data-a="Q" data-b="D" data-c="W">M</span><span data-a="90" data-b="57" data-c="86">73</span>
+            <span data-a="T" data-b="X" data-c="U">L</span><span data-a="F" data-b="E" data-c="L">B</span><span data-a="82" data-b="41" data-c="19">14</span>
+          </p>
+          <p>
+            <span data-a="M" data-b="Q" data-c="G">W</span><span data-a="S" data-b="F" data-c="B">E</span><span data-a="94" data-b="78" data-c="32">59</span>
+            <span data-a="K" data-b="Z" data-c="B">R</span><span data-a="P" data-b="V" data-c="H">N</span><span data-a="58" data-b="46" data-c="92">03</span>
+            <span data-a="C" data-b="O" data-c="Q">G</span><span data-a="E" data-b="L" data-c="J">F</span><span data-a="76" data-b="35" data-c="64">28</span>
+            <span data-a="H" data-b="T" data-c="X">U</span><span data-a="B" data-b="Y" data-c="K">Z</span><span data-a="91" data-b="61" data-c="17">71</span>
+          </p>
+          <p>
+            <span data-a="A" data-b="N" data-c="H">D</span><span data-a="A" data-b="H" data-c="K">V</span><span data-a="81" data-b="41" data-c="97">16</span>
+            <span data-a="O" data-b="G" data-c="Q">C</span><span data-a="C" data-b="O" data-c="G">Q</span><span data-a="35" data-b="69" data-c="23">84</span>
+            <span data-a="Z" data-b="U" data-c="E">T</span><span data-a="T" data-b="P" data-c="R">K</span><span data-a="46" data-b="87" data-c="50">92</span>
+            <span data-a="B" data-b="T" data-c="V">S</span><span data-a="S" data-b="E" data-c="F">X</span><span data-a="53" data-b="28" data-c="76">47</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="terminal" aria-label="Терминал">
+        <span class="margin-left" aria-hidden="true"></span>
+        <span class="margin-right" aria-hidden="true">
+          <span class="aim-down-right"></span>
+        </span>
+        <div class="ascii" role="img" aria-label="Глаз из символов следит за курсором">
+          <div class="ascii-zones" aria-hidden="true">
+            <span class="aim-up-left"></span>
+            <span class="aim-up"></span>
+            <span class="aim-right"></span>
+            <span class="aim-down-left"></span>
+            <span class="aim-down"></span>
+            <span class="aim-down-right"></span>
+          </div>
+          <div class="ascii-frames" aria-hidden="true">
+            <pre class="ascii-up-left">              :==**#===..
+              .=#%@@@@*+-....
+           .. .-@@@@@@@@@*=:.
+           :...-@@@@@@@@%%@%+-.
+   ...       ..:@@@@@@@@@%%%#+-:.
+  .=-.       ..*@@@@@@@@%%##*+--:
+ .:=*:       .+@@@@@@@@%##**+=--. -+.
+ .-=+*-.   .-*@@@@@@@@@%#*+=-....:*-..
+  .:=+##**#%@@@@@@@@@@%**+=-:......
+    .:-++*#%@@@@@%%#**+=-::.......
+      ...::------=-::.....
+                .   ...</pre>
+            <pre class="ascii-up">          ..          ..
+       .=+-           .:-:.
+     :=#%+     .       .=+*+:.
+   .+#@@@:    .=.-   : .=***+:.
+  .+%@@@@-             .+*##+=-.
+ .-#%%@@@#.           .-***#*+-:...
+.-=*##%@@@#:         .=*#####+-:::: .
+.:==*%@%@@@@#=.....:+#%@@%##*+-::..-:
+ .:-=*%%@@@@@@@%%%%@@@@%%#*+=:....:.
+   .:-++*#%%@@%%%@@%%*+=--:..
+      .::--===+##=---:...
+           ........</pre>
+            <pre class="ascii-right">          ...:==:..
+       .-=#*##=.
+    .:=%%@@@@*.            ..
+   :*%@@@@@@@.  +#.=  .=   .::.
+  .*#@@@@@@@#.             .--:.
+ .=#%@@@@@@@#.             .:--.
+.-+##%%%%@@@@+.           .:--:...-..
+.:-+*+*#%@@%@@*:         .-+=-::..-:-.
+ .:-=+%%@%%@@@@%*-.. ..:====-:.....:.
+   .:=++*##%%%%%%#**++==-::...
+     ..::--===#%+----:..
+           ........</pre>
+            <pre class="ascii-down-left">             :+++%-##*=...
+            . -++%@@@%##-:..
+            =..-#%@@@@%*#+=-..
+    .          .*@@@@@@@#***+-:.
+   .:.          :@@@@@@%%%%#*+-::.
+  ...:          :%@@@@@%##**+=-::. ...
+  .:--:        .+%%%@%%#**+==-... :-..
+    .:-:      .=##%#%%##*+=:--:.....
+      .:--...:=+*##*+====-::...
+        ...::---=-=-::...
+             .</pre>
+            <pre class="ascii-down">          ..-++*=**+=-:.
+       .-+%#%@@@@@@@@%##+:.
+     .=#%@@@@@@@@@@@@@@@@%#+:.
+   .+#@@@@@@@@%#**#%@@@@@%#*+:.
+  .=%@@@@@@%-....  ..-%%%%%#+=-.
+ .-#%@@@@@-   -@.%   =.=###*+=-:..
+.-=###%@@=             .=**#*+-::::..
+.:==*%%##:             .-+++++-::..::
+ ..-=*###-             .-===-:....:.
+   .:-=+++.            ::::..
+     ...::-::..=-...:....
+           .........</pre>
+            <pre class="ascii-down-right">                  ..
+       ....:=-:+==+=.
+   . .::-++#*#++#+-.
+ ...:---+++##%#*#*.                 .
+ ....-:-++***#**#-.
+   .:-:---=+++***+.
+    .::-====+++===-.        ....
+       .:--=+##*=---:...:::...
+            ....:........</pre>
+          </div>
+        </div>
+        <div class="menu">
+          <h2>----------ПРОКОТОЛ_73----------</h2>
+          <ul>
+            <li>ВОЙТИ</li>
+            <li>ЗАГРУЗИТЬ</li>
+              <li><button class="calibrate" type="button">ПРОВЕСТИ КАЛЛИБРОВКУ</button></li>
+            <li>УДАЛИТЬ</li>
+          </ul>
+          <pre>ВЫБОР         : <span class="arrows">▲ ▼</span>
+ПОДТВЕРЖДЕНИЕ : <span class="enter">►</span>
+НАЗАД         : ESC</pre>
+        </div>
+        <div class="alarm" aria-hidden="true">
+          <p data-phrase="ИИ ЗЛО"></p>
+          <p data-phrase="ВЫКЛЮЧИ ЕГО"></p>
+          <p data-phrase="ИИ ЗЛО"></p>
+          <p data-phrase="ВЫКЛЮЧИ ЕГО"></p>
+          <p data-phrase="ИИ ЗЛО"></p>
+          <p data-phrase="ВЫКЛЮЧИ ЕГО"></p>
+        </div>
+        <svg class="ears" viewBox="0 0 840 305" role="img" aria-label="Три пиксельных уха">
+          <g>
+            <rect width="310" height="305" fill="transparent" />
+            <use href="#ear-area" />
+            <use class="ear" href="#ear" />
+          </g>
+          <g transform="translate(285 0)">
+            <rect x="25" width="290" height="305" fill="transparent" />
+            <use href="#ear-area" />
+            <use class="ear" href="#ear" />
+          </g>
+          <g transform="translate(570 0)">
+            <rect x="30" width="240" height="305" fill="transparent" />
+            <use href="#ear-area" />
+            <use class="ear" href="#ear" />
+          </g>
+        </svg>
+      </section>
+
+      <section class="ending">
+        <div>
+          <h2>ТЫ БОЛЬШЕ<br />НЕ УПРАВЛЯЕШЬ</h2>
+          <p class="command" lang="en">
+            <span class="command-copy">root@protocol73:~$ ACCESS DENIED<br />[ 0x0073 ] YOU ARE NO LONGER THE ADMINISTRATOR</span>
+            <span class="command-line" aria-hidden="true"><span>r</span><span>o</span><span>o</span><span>t</span><span>@</span><span>p</span><span>r</span><span>o</span><span>t</span><span>o</span><span>c</span><span>o</span><span>l</span><span>7</span><span>3</span><span>:</span><span>~</span><span>$</span><span> </span><span>A</span><span>C</span><span>C</span><span>E</span><span>S</span><span>S</span><span> </span><span>D</span><span>E</span><span>N</span><span>I</span><span>E</span><span>D</span></span>
+            <span class="command-line" aria-hidden="true"><span>[</span><span> </span><span>0</span><span>x</span><span>0</span><span>0</span><span>7</span><span>3</span><span> </span><span>]</span><span> </span><span>Y</span><span>O</span><span>U</span><span> </span><span>A</span><span>R</span><span>E</span><span> </span><span>N</span><span>O</span><span> </span><span>L</span><span>O</span><span>N</span><span>G</span><span>E</span><span>R</span><span> </span><span>T</span><span>H</span><span>E</span><span> </span><span>A</span><span>D</span><span>M</span><span>I</span><span>N</span><span>I</span><span>S</span><span>T</span><span>R</span><span>A</span><span>T</span><span>O</span><span>R</span></span>
+          </p>
+        </div>
+        <svg class="final-eye" viewBox="0 0 580 620" role="img" aria-label="Глаз следит за курсором">
+          <g class="eye-frames">
+            <use class="eye-center" href="#eye" y="-65" />
+            <g transform="translate(49 61) scale(0.8)">
+              <use class="eye-up-left" href="#eye-up-left" />
+              <use class="eye-up" href="#eye-up" />
+              <use class="eye-up-right" href="#eye-up-right" />
+              <use class="eye-left" href="#eye-left" x="-9" y="-12" />
+              <use class="eye-right" href="#eye-right" y="-15" />
+              <use class="eye-down" href="#eye-down" />
+            </g>
+          </g>
+          <!-- В центре между секторами глаз смотрит прямо. -->
+          <g fill="transparent">
+            <path class="target-up-left" d="M0 0 H50 L269 268 L257 285 L0 187 Z" />
+            <path class="target-up" d="M50 0 H340 L327 268 H269 Z" />
+            <path class="target-up-right" d="M340 0 H580 V187 L339 285 L327 268 Z" />
+            <path class="target-left" d="M0 187 L257 285 V338 L0 620 Z" />
+            <path class="target-right" d="M580 187 L339 285 V338 L580 620 Z" />
+            <path class="target-down" d="M0 620 L257 338 H339 L580 620 Z" />
+          </g>
+        </svg>
+      </section>
+
+      <footer>
+        <span>Петровский Анатолий</span>
+        <span>БРИЦП 261</span>
+      </footer>
+    </main>
+
+    <!-- Исходная графика плаката. Повторяющиеся изображения подключаются через use. -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+      <defs>
+        <g id="folder">
+          <use href="#folderBack" />
+          <use href="#folderFront" />
+        </g>
+        <image id="eyes-up" width="770" height="900" preserveAspectRatio="xMidYMid slice" href="assets/eyes-up.jpg" />
+        <image id="eyes-right" width="770" height="900" preserveAspectRatio="xMidYMid slice" href="assets/eyes-right.jpg" />
+        <image id="eyes-down" width="770" height="900" preserveAspectRatio="xMidYMid slice" href="assets/eyes-down.jpg" />
+        <image id="eyes-left" width="770" height="900" preserveAspectRatio="xMidYMid slice" href="assets/eyes-left.jpg" />
+        <image id="eyes-far-left" width="770" height="900" preserveAspectRatio="xMidYMid slice" href="assets/eyes-far-left.jpg" />
+        <image id="eyes" width="874" height="1554" preserveAspectRatio="xMidYMid slice" href="assets/eyes-center.png" />
+        <image id="hand" width="397.79" height="520.876" preserveAspectRatio="xMidYMid slice" href="assets/hand.png" />
+        <image id="folderBack" width="325.987" height="301.839" preserveAspectRatio="xMidYMid slice" href="assets/folder-back.png" />
+        <image id="folderFront" width="325.987" height="301.839" preserveAspectRatio="xMidYMid slice" href="assets/folder-front.png" />
+        <image id="face" width="840" height="840" preserveAspectRatio="xMidYMid slice" href="assets/face.png" />
+        <image id="face-closed" width="840" height="840" preserveAspectRatio="xMidYMid slice" href="assets/face-closed.jpg" />
+        <image id="ear" x="-31" y="-13" width="332" height="332" preserveAspectRatio="xMidYMid slice" href="assets/ear.png" />
+        <!-- Неподвижная область наведения по контуру уха. -->
+        <path id="ear-area" fill="transparent"
+          d="M108 7 H163 V18 H184 V29 H195 V39 H206 V60 H217 V82 H228
+             V137 H217 V180 H206 V201 H196 V233 H184 V254 H174 V264
+             H163 V275 H152 V286 H130 V297 H75 V286 H65 V264 H54 V212
+             H44 V148 H33 V94 H43 V73 H54 V51 H64 V40 H75 V29 H86 V18 H108 Z" />
+        <image id="eye" width="592" height="739" preserveAspectRatio="xMidYMid slice" href="assets/eye-single.png" />
+        <image id="eye-up-left" width="636" height="627" href="assets/eye-single-up-left.png" />
+        <image id="eye-up" width="636" height="627" href="assets/eye-single-up.png" />
+        <image id="eye-up-right" width="636" height="627" href="assets/eye-single-up-right.png" />
+        <image id="eye-left" width="636" height="627" href="assets/eye-single-left.png" />
+        <image id="eye-right" width="636" height="627" href="assets/eye-single-right.png" />
+        <image id="eye-down" width="636" height="627" preserveAspectRatio="xMidYMid slice" href="assets/eye-single-down.jpg" />
+        <image id="deleted" width="627" height="214" href="assets/deleted.svg" />
+        <image id="denied" width="654" height="125" href="assets/denied.svg" />
+        <image id="leave" width="169" height="280" href="assets/leave.svg" />
+      </defs>
+    </svg>
+
+    <script>
+      const poster = document.querySelector(".poster");
+      const intro = document.querySelector(".intro");
+      const emotions = document.querySelector(".emotions-scare");
+      const signal = document.querySelector(".signal-scare");
+      let activeScare = null;
+
+      // Два крика в записи для папки громче остальных дорожек.
+      emotions.querySelector("audio").volume = 0.07;
+
+      async function playScare(scene, autoplay = false) {
+        // Не повторяем уже показанную сцену и не накладываем звуки.
+        if (activeScare || !scene.hidden) return;
+        activeScare = scene;
+
+        try {
+          await scene.querySelector("audio").play();
+        } catch (error) {
+          if (autoplay && error.name === "NotAllowedError") {
+            activeScare = null;
+            poster.addEventListener("click", (event) => {
+              if (!event.target.closest(".folder-trigger, .emotions-trigger, .calibrate")) {
+                playScare(intro);
+              }
+            }, { once: true });
+            return;
+          }
+          console.warn("Не удалось воспроизвести звук", error);
+        }
+
+        scene.addEventListener("animationend", (event) => {
+          if (event.target === scene) activeScare = null;
+        });
+        scene.hidden = false;
+      }
+
+      function bindScare(selector, scene) {
+        const button = document.querySelector(selector);
+        button.addEventListener("click", () => {
+          if (activeScare) return;
+          playScare(scene);
+          button.disabled = true;
+        });
+      }
+
+      bindScare(".emotions-trigger", emotions);
+      bindScare(".calibrate", signal);
+      playScare(intro, true);
+    </script>
+  </body>
+</html>

@@ -11,14 +11,26 @@ svg {
   overflow: hidden;
 }
 
-/* Первый кадр запускается автоматически, кнопкой или ссылкой внутри SVG.
-   Короткая анимация сохраняет состояние после окончания звука и потери фокуса. */
+/* Сохраняем запуск каждой сцены после завершения звука. */
 body {
-  animation: start-intro 1ms step-end forwards paused;
+  animation: start-intro 1ms step-end forwards,
+             start-emotions 1ms step-end forwards,
+             start-signal 1ms step-end forwards;
+  animation-play-state: var(--intro-state, paused),
+                        var(--emotions-state, paused),
+                        var(--signal-state, paused);
 }
 
 body:has(.intro-audio:playing, #intro-sound :user-valid, .intro-trigger:focus:not(:active)) {
-  animation-play-state: running;
+  --intro-state: running;
+}
+
+body:has(#emotions-sound :user-valid, .emotions-trigger audio:playing) {
+  --emotions-state: running;
+}
+
+body:has(#signal-sound :user-valid, .calibrate audio:playing) {
+  --signal-state: running;
 }
 
 @keyframes start-intro {
@@ -26,19 +38,18 @@ body:has(.intro-audio:playing, #intro-sound :user-valid, .intro-trigger:focus:no
   to   { --intro-scene: block; --intro-hit: none; --touch-hit: block; }
 }
 
-body:has(#emotions-sound :user-valid) {
-  --emotions-scene: block;
-  --emotions-hit: none;
+@keyframes start-emotions {
+  from { --emotions-scene: none; --emotions-hit: block; }
+  to   { --emotions-scene: block; --emotions-hit: none; }
 }
 
-body:has(#signal-sound :user-valid) {
-  --signal-scene: block;
-  --signal-hit: none;
-  --tuning: tune-screen;
+@keyframes start-signal {
+  from { --signal-scene: none; --signal-hit: block; }
+  to   { --signal-scene: block; --signal-hit: none; --tuning: tune-screen; }
 }
 
 /* Кнопки лежат внутри секторов, поэтому не перекрывают наведение. */
-button[form="intro-sound"],
+button[form],
 .calibrate {
   position: absolute;
   inset: 0;
@@ -80,6 +91,52 @@ button[form="intro-sound"],
 
 .emotions-trigger {
   display: var(--emotions-hit, block);
+}
+
+.emotions-trigger button,
+.calibrate button {
+  cursor: pointer;
+}
+
+.touch-sound { display: none; }
+
+/* На сенсорном экране нажимаем непосредственно Play нужной дорожки.
+   Контейнер ограничивает область нажатия папкой или строкой меню. */
+@supports selector(audio::-webkit-media-controls-play-button) and selector(audio:playing) {
+  @media (any-pointer: coarse) {
+    .emotions-trigger, .calibrate {
+      overflow: hidden;
+    }
+
+    .emotions-trigger button, .calibrate button {
+      display: none;
+    }
+
+    .touch-sound {
+      display: block;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: max(100%, 300px);
+      height: 54px;
+      transform: translate(-50%, -50%) scale(1.1, 4);
+      opacity: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .touch-sound::-webkit-media-controls-play-button {
+      position: relative;
+      z-index: 1;
+      transform: scale(42);
+    }
+
+    /* Не убираем плеер из раскладки до конца воспроизведения. */
+    :is(.emotions-trigger, .calibrate):has(audio:playing) {
+      display: block;
+      pointer-events: none;
+    }
+  }
 }
 
 .intro {
@@ -488,7 +545,7 @@ button[form="intro-sound"],
 }
 
 .folder-trigger:focus-visible,
-.emotions-trigger:focus-visible {
+.emotions-trigger:focus-within {
   outline: 2px dashed white;
   outline-offset: 4px;
 }
@@ -652,16 +709,25 @@ button[form="intro-sound"],
   .face-closed {
     animation: skull-loop 2.2s step-end infinite;
   }
+
+  .face svg {
+    animation: jaw-shake 2.2s step-end infinite;
+  }
 }
 
-/* При смыкании челюсти череп резко вздрагивает и возвращается на место. */
 @keyframes skull-loop {
   0%, 100% { opacity: 0; }
-  50% { opacity: 1; x: -3px; y: -5px; }
-  52% { x: 2px;  y: 3px; }
-  54% { x: -2px; y: -2px; }
-  56% { x: 1px;  y: 1px; }
-  58% { x: 0;    y: 0; }
+  50% { opacity: 1; }
+}
+
+/* Двигаем оба кадра целиком с момента смыкания челюсти. */
+@keyframes jaw-shake {
+  0%, 61%, 100% { transform: none; }
+  50% { transform: translate(-6px, -9px); }
+  52% { transform: translate(5px, 6px); }
+  54% { transform: translate(-4px, -4px); }
+  56% { transform: translate(3px, 3px); }
+  58% { transform: translate(-2px, -1px); }
 }
 
 .codes {
@@ -940,7 +1006,7 @@ button[form="intro-sound"],
   cursor: pointer;
 }
 
-.calibrate:is(:hover, :focus-visible)::before {
+.calibrate:is(:hover, :focus-within)::before {
   content: "►";
   position: absolute;
   right: 100%;
@@ -1007,22 +1073,49 @@ button[form="intro-sound"],
   }
 }
 
-@media (hover: none) and (prefers-reduced-motion: no-preference) {
-  .ears g:has(use[href="#ear-area"]:is(:hover, :active)) .ear {
-    animation: ear-shake 320ms step-end 2;
+.ear-tap { display: none; }
+
+@media (any-pointer: coarse) {
+  .ear-tap { display: block; }
+
+  .ear-tap input {
+    appearance: none;
+    display: block;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    touch-action: manipulation;
   }
 }
 
-/* Сдвигаем SVG по целым пикселям без промежуточных кадров. */
+/* Чередуем два движения, чтобы каждый тап по тому же уху запускал тряску. */
+@media (any-pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .ears g:has(.ear-tap input:checked) .ear {
+    animation: ear-shake 320ms step-end 2;
+  }
+
+  .ears g:has(.ear-tap input:user-valid:not(:checked)) .ear {
+    animation: ear-shake-back 320ms step-end 2;
+  }
+}
+
 @keyframes ear-shake {
-  0%    { x: -3px; y: 1px; }
-  12.5% { x: 2px;  y: -2px; }
-  25%   { x: -2px; y: 0; }
-  37.5% { x: 3px;  y: 1px; }
-  50%   { x: -1px; y: -2px; }
-  62.5% { x: 2px;  y: 2px; }
-  75%   { x: -3px; y: -1px; }
-  87.5% { x: 1px;  y: 0; }
+  0%, 50%    { transform: translate(-4px, 2px); }
+  12.5%, 75% { transform: translate(3px, -3px); }
+  25%, 62.5% { transform: translate(-3px, -2px); }
+  37.5%      { transform: translate(5px, 1px); }
+  87.5%      { transform: translate(2px, 0); }
+}
+
+@keyframes ear-shake-back {
+  0%, 50%    { transform: translate(5px, -2px); }
+  12.5%, 75% { transform: translate(-3px, 3px); }
+  25%, 62.5% { transform: translate(3px, 2px); }
+  37.5%      { transform: translate(-5px, -1px); }
+  87.5%      { transform: translate(-2px, 0); }
 }
 
 /* Финал */
@@ -1756,7 +1849,11 @@ button[form="intro-sound"],
   .ascii { font-size: 14.861px; }
   .menu { font-size: 18.8px; }
   .menu h2 { padding-top: 10.57px; }
-  .calibrate::after { content: ""; position: absolute; inset: -5px; }
+  .calibrate {
+    inset: -5px;
+    width: auto;
+    height: auto;
+  }
   .alarm { font-size: 25px; }
 
   .ending h2 { top: 50px; left: 37.5px; font-size: 39.375px; }

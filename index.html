@@ -15,8 +15,7 @@
     <audio class="intro-audio" autoplay preload="auto" src="assets/intro-scream.wav"></audio>
     <iframe name="sound" title="Звуки плаката" allow="autoplay" hidden></iframe>
 
-    <!-- У каждого звука своя форма. После отправки поле получает :user-valid.
-         Поля без имени не передают данные, а адрес остаётся локальным. -->
+    <!-- Для кнопок без прямого аудиоуправления сохраняем запуск через форму. -->
     <form id="intro-sound" action="assets/intro-scream.wav" target="sound" autocomplete="off" hidden>
       <input type="checkbox" checked required />
     </form>
@@ -134,7 +133,11 @@
             <svg class="folder-icon" viewBox="0 0 325.987 301.839" aria-hidden="true"><use href="#folder" /></svg>
           </figure>
           <figure class="emotions">
-            <button class="emotions-trigger" form="emotions-sound" aria-label="Открыть папку «эмоции»"></button>
+            <span class="emotions-trigger">
+              <button form="emotions-sound" aria-label="Открыть папку «эмоции»"></button>
+              <audio class="touch-sound" src="assets/emotions-quiet.wav" controls preload="auto"
+                controlslist="nodownload noplaybackrate noremoteplayback" aria-label="Открыть папку «эмоции»"></audio>
+            </span>
             <svg class="folder-icon" viewBox="0 0 325.987 301.839" aria-hidden="true"><use href="#folder" /></svg>
             <figcaption>эмоции</figcaption>
           </figure>
@@ -354,7 +357,11 @@
             <li>ВОЙТИ</li>
             <li>ЗАГРУЗИТЬ</li>
             <li>
-              <span class="calibration-label">ПРОВЕСТИ КАЛЛИБРОВКУ<button class="calibrate" form="signal-sound" aria-label="Провести калибровку"></button></span>
+              <span class="calibration-label">ПРОВЕСТИ КАЛЛИБРОВКУ<span class="calibrate">
+                  <button form="signal-sound" aria-label="Провести калибровку"></button>
+                  <audio class="touch-sound" src="assets/calibration.mp3" controls preload="auto"
+                    controlslist="nodownload noplaybackrate noremoteplayback" aria-label="Провести калибровку"></audio>
+                </span></span>
             </li>
             <li>УДАЛИТЬ</li>
           </ul>
@@ -380,6 +387,9 @@
               <use href="#ear-area" />
             </a>
             <use class="ear" href="#ear" />
+            <foreignObject class="ear-tap" x="0" y="0" width="270" height="305">
+              <input type="checkbox" autocomplete="off" aria-label="Встряхнуть левое ухо" />
+            </foreignObject>
           </g>
           <g transform="translate(285 0)">
             <rect x="25" y="-70" width="290" height="445" fill="transparent" />
@@ -389,6 +399,9 @@
               <use href="#ear-area" />
             </a>
             <use class="ear" href="#ear" />
+            <foreignObject class="ear-tap" x="0" y="0" width="270" height="305">
+              <input type="checkbox" autocomplete="off" aria-label="Встряхнуть среднее ухо" />
+            </foreignObject>
           </g>
           <g transform="translate(570 0)">
             <rect x="30" y="-70" width="240" height="445" fill="transparent" />
@@ -398,6 +411,9 @@
               <use href="#ear-area" />
             </a>
             <use class="ear" href="#ear" />
+            <foreignObject class="ear-tap" x="0" y="0" width="270" height="305">
+              <input type="checkbox" autocomplete="off" aria-label="Встряхнуть правое ухо" />
+            </foreignObject>
           </g>
         </svg>
       </section>

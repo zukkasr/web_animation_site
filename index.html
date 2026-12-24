@@ -7,7 +7,9 @@
     <link rel="preload" as="image" href="assets/intro-mask.jpg" fetchpriority="high" />
     <link rel="preload" as="image" href="assets/dialog.png" />
     <link rel="preload" as="image" href="assets/error.svg" />
-    <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/reset.css" />
+    <link rel="stylesheet" href="styles/fonts.css" />
+    <link rel="stylesheet" href="styles/layout.css?v=73-2" />
   </head>
   <body>
     <!-- Автозапуск зависит от настроек браузера. По клику звук открывается
@@ -134,8 +136,8 @@
           </figure>
           <figure class="emotions">
             <span class="emotions-trigger">
-              <button form="emotions-sound" aria-label="Открыть папку «эмоции»"></button>
-              <audio class="touch-sound" src="assets/emotions-quiet.wav" controls preload="auto"
+              <button hidden form="emotions-sound" aria-label="Открыть папку «эмоции»"></button>
+              <audio hidden class="touch-sound" src="assets/emotions-quiet.wav" controls preload="auto"
                 controlslist="nodownload noplaybackrate noremoteplayback" aria-label="Открыть папку «эмоции»"></audio>
             </span>
             <svg class="folder-icon" viewBox="0 0 325.987 301.839" aria-hidden="true"><use href="#folder" /></svg>
@@ -164,11 +166,9 @@
           <use href="#denied" x="573.59" />
           <use href="#denied" x="1189.59" />
         </svg>
-        <div class="face">
-          <svg viewBox="0 0 840 840" role="img" aria-label="Белый череп открывает и закрывает рот">
-            <use href="#face" />
-            <use class="face-closed" href="#face-closed" />
-          </svg>
+        <div class="face" role="img" aria-label="Белый череп открывает и закрывает рот">
+          <img src="assets/face.png" width="736" height="736" alt="" />
+          <img class="face-closed" src="assets/face-closed.jpg" width="736" height="736" alt="" />
         </div>
         <div class="codes" aria-hidden="true">
           <p>
@@ -358,8 +358,8 @@
             <li>ЗАГРУЗИТЬ</li>
             <li>
               <span class="calibration-label">ПРОВЕСТИ КАЛЛИБРОВКУ<span class="calibrate">
-                  <button form="signal-sound" aria-label="Провести калибровку"></button>
-                  <audio class="touch-sound" src="assets/calibration.mp3" controls preload="auto"
+                  <button hidden form="signal-sound" aria-label="Провести калибровку"></button>
+                  <audio hidden class="touch-sound" src="assets/calibration.mp3" controls preload="auto"
                     controlslist="nodownload noplaybackrate noremoteplayback" aria-label="Провести калибровку"></audio>
                 </span></span>
             </li>
@@ -493,8 +493,6 @@
         <image id="hand" width="397.79" height="520.876" preserveAspectRatio="xMidYMid slice" href="assets/hand.png" />
         <image id="folderBack" width="325.987" height="301.839" preserveAspectRatio="xMidYMid slice" href="assets/folder-back.png" />
         <image id="folderFront" width="325.987" height="301.839" preserveAspectRatio="xMidYMid slice" href="assets/folder-front.png" />
-        <image id="face" width="840" height="840" preserveAspectRatio="xMidYMid slice" href="assets/face.png" />
-        <image id="face-closed" width="840" height="840" preserveAspectRatio="xMidYMid slice" href="assets/face-closed.jpg" />
         <image id="ear" x="-31" y="-13" width="332" height="332" preserveAspectRatio="xMidYMid slice" href="assets/ear.png" />
         <!-- Неподвижная область наведения по контуру уха. -->
         <path id="ear-area" fill="transparent"
